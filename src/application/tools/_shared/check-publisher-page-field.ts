@@ -13,7 +13,8 @@ const CHECK_PUBLISHER_PAGE_DESCRIPTION =
   "still gets reputation and antivirus and screenshot/HTML are still saved, " +
   "but AI analysis, client rules, classification and behavioural tags are " +
   "skipped on that page. Ads found on the page and their landing pages are " +
-  "ALWAYS checked fully. Rejected with 422 outside ad discovery.";
+  "ALWAYS checked fully. Existing campaigns stay true until changed. " +
+  "Rejected with 422 outside ad discovery.";
 
 export const checkPublisherPageField = z
   .boolean()
