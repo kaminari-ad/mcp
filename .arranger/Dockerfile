@@ -29,6 +29,12 @@ RUN npx tsup --config tsup.config.ts
 
 FROM ${RUNTIME_BASE} AS runtime
 
+# v1.3.0 predates alpine busybox/openssl security bumps that Trivy now
+# flags HIGH. Drop when the next base tag ships those packages.
+USER root
+RUN apk update && apk upgrade --no-cache
+USER kaminariad
+
 COPY --chown=kaminariad:kaminariad --from=deps /var/www/kaminariad-mcp/node_modules ./node_modules
 COPY --chown=kaminariad:kaminariad --from=builder /var/www/kaminariad-mcp/dist ./dist
 COPY --chown=kaminariad:kaminariad package.json LICENSE README.md SECURITY.md ./
