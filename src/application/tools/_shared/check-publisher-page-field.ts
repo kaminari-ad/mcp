@@ -18,9 +18,7 @@ const CHECK_PUBLISHER_PAGE_DESCRIPTION =
 export const checkPublisherPageField = z
   .boolean()
   .optional()
-  .describe(
-    `${CHECK_PUBLISHER_PAGE_DESCRIPTION} Omit on create to leave it false.`
-  );
+  .describe(`${CHECK_PUBLISHER_PAGE_DESCRIPTION} Omit on create to leave it false.`);
 
 export const checkPublisherPageUpdateField = z
   .boolean()
