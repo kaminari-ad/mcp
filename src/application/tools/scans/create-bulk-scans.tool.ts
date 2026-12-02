@@ -12,6 +12,7 @@ import type { ScanResponse } from "../../../domain/ports/api-gateway.js";
 import { err, ok, type Result } from "../../../shared/result.js";
 import { mapApiError } from "../../services/api-error-mapper.js";
 import { adFormatsField } from "../_shared/ad-formats-field.js";
+import { checkPublisherPageField } from "../_shared/check-publisher-page-field.js";
 import { ignoreFirstNDomainsScanField } from "../_shared/ignore-first-n-domains-field.js";
 import { maxDiscoveredAdsField } from "../_shared/max-discovered-ads-field.js";
 import { pickRepeatRetryBody, repeatRetryFields } from "../_shared/repeat-retry-fields.js";
@@ -68,6 +69,7 @@ const CreateBulkScansInputShape = {
   ad_discovery: scanAdDiscoveryField,
   max_discovered_ads: maxDiscoveredAdsField,
   ad_formats: adFormatsField,
+  check_publisher_page: checkPublisherPageField,
   ...repeatRetryFields,
 } as const;
 type CreateBulkScansInputShape = typeof CreateBulkScansInputShape;
@@ -109,6 +111,9 @@ export const createBulkScansTool: Tool<CreateBulkScansInputShape, CreateBulkScan
         ? { max_discovered_ads: input.max_discovered_ads }
         : {}),
       ...(input.ad_formats !== undefined ? { ad_formats: input.ad_formats } : {}),
+      ...(input.check_publisher_page !== undefined
+        ? { check_publisher_page: input.check_publisher_page }
+        : {}),
       ...pickRepeatRetryBody(input),
     };
     const result = await ctx.api.createBulkScans(body);

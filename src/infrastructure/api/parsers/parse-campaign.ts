@@ -59,6 +59,9 @@ const CampaignSchema = schemas.CampaignResponse.pick({
   // api that predates the field sends nothing, and inventing a 0 would tell an
   // agent the campaign skips nothing when the truth is that it cannot say.
   .extend({ ignore_first_n_domains: z.number().int().optional() })
+  // KAMIAD-262: ahead of openapi regen. Missing on legacy responses → true
+  // at the UI; parser keeps it optional so pre-field payloads still parse.
+  .extend({ check_publisher_page: z.boolean().optional() })
   .strip();
 
 export const parseCampaign = (raw: unknown): Result<CampaignResponse, ApiError> =>

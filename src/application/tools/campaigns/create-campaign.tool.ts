@@ -13,6 +13,7 @@ import { err, ok, type Result } from "../../../shared/result.js";
 import { mapApiError } from "../../services/api-error-mapper.js";
 import { adFormatsField } from "../_shared/ad-formats-field.js";
 import { alertRoutingInputError } from "../_shared/alert-routing-input.js";
+import { checkPublisherPageField } from "../_shared/check-publisher-page-field.js";
 import { ignoreFirstNDomainsField } from "../_shared/ignore-first-n-domains-field.js";
 import { maxDiscoveredAdsField } from "../_shared/max-discovered-ads-field.js";
 import type { Tool } from "../_shared/tool.js";
@@ -49,6 +50,7 @@ const CreateCampaignInputShape = {
   ignore_first_n_domains: ignoreFirstNDomainsField,
   max_discovered_ads: maxDiscoveredAdsField,
   ad_formats: adFormatsField,
+  check_publisher_page: checkPublisherPageField,
   country_codes: z
     .array(z.string().length(2))
     .min(1)
@@ -105,6 +107,9 @@ export const createCampaignTool: Tool<CreateCampaignInputShape, CreateCampaignOu
         ? { max_discovered_ads: input.max_discovered_ads }
         : {}),
       ...(input.ad_formats !== undefined ? { ad_formats: input.ad_formats } : {}),
+      ...(input.check_publisher_page !== undefined
+        ? { check_publisher_page: input.check_publisher_page }
+        : {}),
       ...(input.group_id !== undefined ? { group_id: input.group_id } : {}),
       ...(input.labels !== undefined ? { labels: input.labels } : {}),
       ...(input.policy_set_id !== undefined ? { policy_set_id: input.policy_set_id } : {}),

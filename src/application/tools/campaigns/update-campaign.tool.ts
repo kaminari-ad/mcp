@@ -12,6 +12,7 @@ import { err, ok, type Result } from "../../../shared/result.js";
 import { mapApiError } from "../../services/api-error-mapper.js";
 import { adFormatsUpdateField } from "../_shared/ad-formats-field.js";
 import { alertRoutingInputError } from "../_shared/alert-routing-input.js";
+import { checkPublisherPageUpdateField } from "../_shared/check-publisher-page-field.js";
 import { ignoreFirstNDomainsUpdateField } from "../_shared/ignore-first-n-domains-field.js";
 import { maxDiscoveredAdsUpdateField } from "../_shared/max-discovered-ads-field.js";
 import type { Tool } from "../_shared/tool.js";
@@ -42,6 +43,7 @@ const UpdateCampaignInputShape = {
   ignore_first_n_domains: ignoreFirstNDomainsUpdateField,
   max_discovered_ads: maxDiscoveredAdsUpdateField,
   ad_formats: adFormatsUpdateField,
+  check_publisher_page: checkPublisherPageUpdateField,
   country_codes: z.array(z.string().length(2)).optional().describe("Replace the country list."),
   group_id: z.guid().optional().describe("Move the campaign to another group."),
   ...campaignConfigFields,
@@ -86,6 +88,9 @@ export const updateCampaignTool: Tool<UpdateCampaignInputShape, UpdateCampaignOu
         ? { max_discovered_ads: input.max_discovered_ads }
         : {}),
       ...(input.ad_formats !== undefined ? { ad_formats: input.ad_formats } : {}),
+      ...(input.check_publisher_page !== undefined
+        ? { check_publisher_page: input.check_publisher_page }
+        : {}),
       ...(input.country_codes !== undefined ? { country_codes: input.country_codes } : {}),
       ...(input.group_id !== undefined ? { group_id: input.group_id } : {}),
       ...(input.labels !== undefined ? { labels: input.labels } : {}),

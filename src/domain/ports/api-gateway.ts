@@ -335,6 +335,18 @@ interface IgnoreFirstNDomains {
 }
 
 /**
+ * `check_publisher_page` ships with KAMIAD-262 ahead of the openapi regen.
+ * Create default is false; response missing means true for legacy rows.
+ */
+interface CheckPublisherPageRequest {
+  readonly check_publisher_page?: boolean;
+}
+
+interface CheckPublisherPageResponse {
+  readonly check_publisher_page?: boolean;
+}
+
+/**
  * `ad_discovery` and the repeat / retry trio are required-with-default in
  * the generated type; surfaced as optional so callers omit them and the
  * API applies its defaults.
@@ -353,6 +365,7 @@ export type CreateScanRequest = Pick<
 > & { readonly proxy?: ScanProxyTarget } & MaxDiscoveredAdsRequest &
   AdFormatsRequest &
   IgnoreFirstNDomains &
+  CheckPublisherPageRequest &
   Partial<
     Pick<
       S["CreateScanRequest"],
@@ -374,6 +387,7 @@ export type BulkScanRequest = Pick<
 > & { readonly proxy?: ScanProxyTarget } & MaxDiscoveredAdsRequest &
   AdFormatsRequest &
   IgnoreFirstNDomains &
+  CheckPublisherPageRequest &
   Partial<
     Pick<
       S["BulkScanRequest"],
@@ -439,7 +453,8 @@ export type CampaignResponse = Pick<
 > &
   MaxDiscoveredAdsResponse &
   AdFormatsResponse &
-  IgnoreFirstNDomains;
+  IgnoreFirstNDomains &
+  CheckPublisherPageResponse;
 
 export type CampaignGroupResponse = Pick<
   S["CampaignGroupResponse"],
@@ -512,6 +527,7 @@ export type CreateCampaignRequest = Pick<
   MaxDiscoveredAdsRequest &
   AdFormatsRequest &
   IgnoreFirstNDomains &
+  CheckPublisherPageRequest &
   // emulator_mode + proxy_* are required-with-default in the generated
   // type; surface them (and the rest of the config block) as optional so
   // callers only send what they want and the API supplies its defaults.
@@ -565,7 +581,8 @@ export type UpdateCampaignRequest = Pick<
 > &
   MaxDiscoveredAdsUpdate &
   AdFormatsUpdate &
-  IgnoreFirstNDomains;
+  IgnoreFirstNDomains &
+  CheckPublisherPageRequest;
 
 export type CreateCampaignGroupRequest = Pick<S["CreateCampaignGroupRequest"], "name">;
 export type UpdateCampaignGroupRequest = Pick<S["UpdateCampaignGroupRequest"], "name">;
