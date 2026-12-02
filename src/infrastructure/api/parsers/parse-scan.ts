@@ -70,6 +70,9 @@ const ScanSchema = schemas.ScanResponse.pick({
   // skip can be read back: it is the only way to tell how much of a finished
   // scan's chain was excluded once the campaign behind it has been edited.
   .extend({ ignore_first_n_domains: z.number().int().optional() })
+  // Same escape hatch for KAMIAD-262: generated ScanResponse predates the
+  // field, and `.strip()` would drop the create/get echo otherwise.
+  .extend({ check_publisher_page: z.boolean().optional() })
   .extend({ landings: z.array(LandingSummarySchema).optional() })
   .strip();
 

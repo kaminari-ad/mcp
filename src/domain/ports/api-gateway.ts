@@ -221,7 +221,8 @@ export type ScanResponse = Pick<
 } & MaxDiscoveredAdsResponse &
   AdFormatsResponse &
   NetworkHostResponse &
-  IgnoreFirstNDomains;
+  IgnoreFirstNDomains &
+  CheckPublisherPageResponse;
 
 export type ScanLandingSummary = Pick<S["LandingResponse"], "ord" | "final_url" | "page_title">;
 

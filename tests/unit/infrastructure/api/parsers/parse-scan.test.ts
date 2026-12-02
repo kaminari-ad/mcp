@@ -230,6 +230,19 @@ describe("parseScan", () => {
     ).toBeNull();
     expect(parseScan(VALID)._unsafeUnwrap().max_discovered_ads ?? null).toBeNull();
   });
+  it("keeps check_publisher_page so create/get can echo the flag", () => {
+    // Same pre-regen escape hatch as the ad cap / domain skip. Without it
+    // `.strip()` drops the field and an agent cannot confirm what was stored.
+    const scan = parseScan({
+      ...VALID,
+      ad_discovery: true,
+      check_publisher_page: false,
+    })._unsafeUnwrap();
+    expect(scan.check_publisher_page).toBe(false);
+  });
+  it("accepts a scan from an api that predates check_publisher_page", () => {
+    expect("check_publisher_page" in parseScan(VALID)._unsafeUnwrap()).toBe(false);
+  });
 });
 
 describe("parseScanArray", () => {
