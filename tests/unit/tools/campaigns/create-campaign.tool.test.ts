@@ -417,6 +417,41 @@ describe("createCampaignTool", () => {
     expect(call.body).not.toHaveProperty("max_discovered_ads");
   });
 
+  it("omits check_publisher_page when not supplied so the API create default applies", async () => {
+    const api = createFakeApiGateway();
+    const ctx = makeToolContext({ api });
+    await createCampaignTool.handler(
+      {
+        name: "Publisher sweep",
+        campaign_type: "ad_discovery",
+        url: "https://publisher.example/article",
+        country_codes: ["US"],
+      },
+      ctx
+    );
+    const call = api.state.calls[0];
+    if (call?.method !== "createCampaign") throw new Error("wrong");
+    expect(call.body).not.toHaveProperty("check_publisher_page");
+  });
+
+  it("forwards an explicit false check_publisher_page", async () => {
+    const api = createFakeApiGateway();
+    const ctx = makeToolContext({ api });
+    await createCampaignTool.handler(
+      {
+        name: "Publisher sweep",
+        campaign_type: "ad_discovery",
+        url: "https://publisher.example/article",
+        country_codes: ["US"],
+        check_publisher_page: false,
+      },
+      ctx
+    );
+    const call = api.state.calls[0];
+    if (call?.method !== "createCampaign") throw new Error("wrong");
+    expect(call.body.check_publisher_page).toBe(false);
+  });
+
   it("forwards the leading-domain skip", async () => {
     const api = createFakeApiGateway();
     const ctx = makeToolContext({ api });

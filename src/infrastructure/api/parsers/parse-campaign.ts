@@ -59,6 +59,11 @@ const CampaignSchema = schemas.CampaignResponse.pick({
   // api that predates the field sends nothing, and inventing a 0 would tell an
   // agent the campaign skips nothing when the truth is that it cannot say.
   .extend({ ignore_first_n_domains: z.number().int().optional() })
+  // KAMIAD-262: ahead of openapi regen. Missing on legacy / pre-field
+  // responses means full check (same as UI `?? true` and the API mapper's
+  // NULL→true). Explicit false stays false. Do not copy this default onto
+  // scan parse — a missing scan key is "API did not echo", not "full check".
+  .extend({ check_publisher_page: z.boolean().default(true) })
   .strip();
 
 export const parseCampaign = (raw: unknown): Result<CampaignResponse, ApiError> =>

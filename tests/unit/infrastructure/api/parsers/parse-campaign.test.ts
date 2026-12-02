@@ -146,6 +146,19 @@ describe("parseCampaign", () => {
   it("rejects a non-integer skip rather than passing it through", () => {
     expect(parseCampaign({ ...VALID, ignore_first_n_domains: 1.5 }).isErr()).toBe(true);
   });
+  it("defaults a missing check_publisher_page to true (legacy full check)", () => {
+    expect(parseCampaign(VALID)._unsafeUnwrap().check_publisher_page).toBe(true);
+  });
+  it("keeps an explicit false check_publisher_page", () => {
+    expect(
+      parseCampaign({ ...VALID, check_publisher_page: false })._unsafeUnwrap().check_publisher_page
+    ).toBe(false);
+  });
+  it("keeps an explicit true check_publisher_page", () => {
+    expect(
+      parseCampaign({ ...VALID, check_publisher_page: true })._unsafeUnwrap().check_publisher_page
+    ).toBe(true);
+  });
 });
 
 describe("parseCampaignPage", () => {

@@ -141,6 +141,7 @@
     "read-package-json": {
       "glob": "14.0.3"
     },
-    "zod": "$zod"
+    "zod": "$zod",
+    "cross-spawn": "7.1.2"
   }
 }
