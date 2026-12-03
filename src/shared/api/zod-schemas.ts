@@ -1270,6 +1270,7 @@ const AlertNotificationDestinationResponse = z
     email_address: z.union([z.string(), z.null()]),
     included_label_keys: z.array(z.string()),
     included_statuses: z.array(z.string()),
+    status_buttons: z.array(z.string()),
     route_label_key: z.union([z.string(), z.null()]),
     route_label_values: z.array(z.string()),
     created_at: z.string().datetime({ offset: true }),
@@ -1277,6 +1278,10 @@ const AlertNotificationDestinationResponse = z
   })
   .passthrough();
 const SetDestinationVersionRequest = z.object({ version: AlertNotificationVersion }).passthrough();
+const StatusActionType = z.enum(["escalate", "resolve", "dismiss", "reopen"]);
+const SetDestinationStatusButtonsRequest = z
+  .object({ status_buttons: z.array(StatusActionType).max(4) })
+  .passthrough();
 const CampaignOverrideMode = z.enum(["inherit", "override", "silence"]);
 const CampaignOverridesResponse = z
   .object({
@@ -1543,6 +1548,8 @@ export const schemas = {
   AlertNotificationVersion,
   AlertNotificationDestinationResponse,
   SetDestinationVersionRequest,
+  StatusActionType,
+  SetDestinationStatusButtonsRequest,
   CampaignOverrideMode,
   CampaignOverridesResponse,
   SetCampaignOverridesRequest,

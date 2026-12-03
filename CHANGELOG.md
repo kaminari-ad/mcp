@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `set_alert_destination_status_buttons` chooses which of escalate, resolve,
+  dismiss and reopen a Slack or Telegram destination shows in its alert
+  messages. `list_alert_destinations` also returns `status_buttons`.
+  Requires the api release with KAMIAD-270.
 - `set_custom_rule_disabled_tags` switches single tags of your own AI rule
   off; the other tags keep working and an off tag keeps its description.
   `list_custom_rules` and `get_custom_rule` also return `disabled_tags`,

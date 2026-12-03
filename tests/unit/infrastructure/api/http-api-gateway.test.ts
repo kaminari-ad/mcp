@@ -1368,6 +1368,12 @@ describe("HttpApiGateway", () => {
         .reply(204, "");
       a.get(ORIGIN)
         .intercept({
+          path: `/api/v1/alert-notifications/destinations/${DID}/status-buttons`,
+          method: "PATCH",
+        })
+        .reply(204, "");
+      a.get(ORIGIN)
+        .intercept({
           path: `/api/v1/alert-notifications/campaigns/${CID}/overrides`,
           method: "GET",
         })
@@ -1469,6 +1475,9 @@ describe("HttpApiGateway", () => {
       expect((await gw.listAlertDestinations()).isOk()).toBe(true);
       expect((await gw.deleteAlertDestination(DID)).isOk()).toBe(true);
       expect((await gw.setAlertDestinationVersion(DID, { version: "public" })).isOk()).toBe(true);
+      expect(
+        (await gw.setAlertDestinationStatusButtons(DID, { status_buttons: ["resolve"] })).isOk()
+      ).toBe(true);
       expect((await gw.getCampaignAlertOverrides(CID)).isOk()).toBe(true);
       expect(
         (
