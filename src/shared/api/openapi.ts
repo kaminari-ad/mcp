@@ -2592,6 +2592,7 @@ export interface components {
        * @description Only valid with ad_discovery=true. When true, the publisher page itself is analysed fully. When false (the create default), the publisher page runs reputation and antivirus only — AI analysis, client rules, classification and behavioural tags are skipped on that page. Discovered ads and their landings are always checked fully. Screenshot and HTML of the publisher page are always saved.
        * @default false
        */
+      check_publisher_page: boolean;
       /**
        * Repeat Count
        * @description How many times to scan this combination. Each repeat is a full scan with its own report and its own billing.
@@ -2816,6 +2817,7 @@ export interface components {
        * Check Publisher Page
        * @default false
        */
+      check_publisher_page: boolean;
       /** Country Codes */
       country_codes: string[];
       /**
@@ -2960,6 +2962,7 @@ export interface components {
        * @description Ad discovery only. When true, the publisher page itself is analysed fully (AI, client rules, classification, behavioural tags) in addition to reputation and antivirus. When false (the create default), the publisher page still gets reputation and antivirus, and screenshot/HTML are still saved, but AI analysis, client rules, classification and behavioural tags are skipped on that page. Ads found on the page and their landing pages are always checked fully. Existing campaigns keep true until changed.
        * @default false
        */
+      check_publisher_page: boolean;
       /** Country Codes */
       country_codes: string[];
       /** Group Id */
@@ -3171,6 +3174,7 @@ export interface components {
        * @description Only valid with ad_discovery=true. When true, the publisher page itself is analysed fully. When false (the create default), the publisher page runs reputation and antivirus only — AI analysis, client rules, classification and behavioural tags are skipped on that page. Discovered ads and their landings are always checked fully. Screenshot and HTML of the publisher page are always saved.
        * @default false
        */
+      check_publisher_page: boolean;
       /**
        * Repeat Count
        * @description How many times to scan this combination. Each repeat is a full scan with its own report and its own billing.
@@ -4862,6 +4866,7 @@ export interface components {
        * Check Publisher Page
        * @description Snapshot: whether this scan ran a full publisher-page analysis. Required with no DTO default — migrated rows are true, and a forgotten constructor argument must not silently report a full-check scan as lite. Meaningful for ad-discovery parents; children and non-discovery scans store false.
        */
+      check_publisher_page: boolean;
       /** Max Discovered Ads */
       max_discovered_ads?: number | null;
       /** Ad Formats */
@@ -5548,6 +5553,7 @@ export interface components {
        * Check Publisher Page
        * @description Ad discovery only. When true, the publisher page itself is analysed fully (AI, client rules, classification, behavioural tags) in addition to reputation and antivirus. When false (the create default), the publisher page still gets reputation and antivirus, and screenshot/HTML are still saved, but AI analysis, client rules, classification and behavioural tags are skipped on that page. Ads found on the page and their landing pages are always checked fully. Existing campaigns keep true until changed.
        */
+      check_publisher_page?: boolean | null;
       /** Country Codes */
       country_codes?: string[] | null;
       /** Group Id */
