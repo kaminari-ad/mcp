@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.28.5] - 2026-12-04
+
 > Requires the api release that serves your own rules only (KAMIAD-284).
 > Requires adverif/api!443 (stored VAST videos expire 90 days after the scan completes).
 
@@ -21,13 +23,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `list_custom_rules` and `get_custom_rule` also return `disabled_tags`,
   `tag_disable_impact` (your own combo rules that read each tag that is on)
   and `security_tags` (HIGH severity tags that are on).
+- `check_publisher_page` on `create_campaign` / `update_campaign` /
+  `create_scan` / `create_bulk_scans` (and echoed on campaign / scan
+  responses) — whether the publisher page is checked for ad discovery.
+  Requires the api release with KAMIAD-262.
 
 ### Changed
 
 - `list_tags` and `get_tag_definition` return `is_active`: `false` marks a platform
   tag your organization switched off in the web app (Tags). There is no MCP
   tool for that switch.
-
 - `list_custom_rules` and `get_custom_rule` serve your own rules only;
   System and shared rules are not listed and answer not-found. To stop a
   platform tag, switch it off in the web app (Tags); there is no MCP tool
@@ -1677,7 +1682,9 @@ Initial public release. The first version that ships to npm under
   need them.
 - Invoice PDF fetcher — same reason.
 
-[Unreleased]: https://github.com/kaminari-ad/mcp/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/kaminari-ad/mcp/compare/v0.28.5...HEAD
+[0.28.5]: https://github.com/kaminari-ad/mcp/compare/v0.28.0...v0.28.5
+[0.28.0]: https://github.com/kaminari-ad/mcp/compare/v0.27.2...v0.28.0
 [0.15.0]: https://github.com/kaminari-ad/mcp/compare/v0.14.1...v0.15.0
 [0.14.1]: https://github.com/kaminari-ad/mcp/compare/v0.14.0...v0.14.1
 [0.14.0]: https://github.com/kaminari-ad/mcp/compare/v0.13.0...v0.14.0
