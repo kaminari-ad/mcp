@@ -7,10 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.28.5] - 2026-12-04
+## [0.29.0] - 2026-12-04
 
-> Requires the api release that serves your own rules only (KAMIAD-284).
-> Requires adverif/api!443 (stored VAST videos expire 90 days after the scan completes).
+> Requires the api release with KAMIAD-271.
 
 ### Added
 
@@ -21,7 +20,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `set_alert_destination_message_format` switches a Slack or Telegram
   destination between the full layout and the compact one-line summary.
   `list_alert_destinations` also returns `included_severities` and
-  `message_format`. Requires the api release with KAMIAD-271.
+  `message_format`.
+
+## [0.28.5] - 2026-12-04
+
+> Requires the api release that serves your own rules only (KAMIAD-284).
+> Requires adverif/api!443 (stored VAST videos expire 90 days after the scan completes).
+
+### Added
+
 - `set_alert_destination_status_buttons` chooses which of escalate, resolve,
   dismiss and reopen a Slack or Telegram destination shows in its alert
   messages. `list_alert_destinations` also returns `status_buttons`.

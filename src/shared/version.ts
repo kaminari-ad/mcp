@@ -8,4 +8,4 @@
  */
 
 export const NAME = "@kaminari-ad/mcp";
-export const VERSION = "0.28.5";
+export const VERSION = "0.29.0";
