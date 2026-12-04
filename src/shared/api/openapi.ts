@@ -1857,6 +1857,46 @@ export interface paths {
     patch: operations["set_destination_status_buttons_api_v1_alert_notifications_destinations__destination_id__status_buttons_patch"];
     trace?: never;
   };
+  "/api/v1/alert-notifications/destinations/{destination_id}/included-severities": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /**
+     * Set Destination Included Severities
+     * @description Replace which tag severities (high, medium, low) the destination is notified about.
+     */
+    patch: operations["set_destination_included_severities_api_v1_alert_notifications_destinations__destination_id__included_severities_patch"];
+    trace?: never;
+  };
+  "/api/v1/alert-notifications/destinations/{destination_id}/message-format": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /**
+     * Set Destination Message Format
+     * @description Set the Slack/Telegram message layout: full (default) or compact.
+     */
+    patch: operations["set_destination_message_format_api_v1_alert_notifications_destinations__destination_id__message_format_patch"];
+    trace?: never;
+  };
   "/api/v1/alert-notifications/campaigns/{campaign_id}/overrides": {
     parameters: {
       query?: never;
@@ -2118,6 +2158,16 @@ export interface components {
        * @description Status buttons shown in this destination's Slack and Telegram alert messages (escalate, resolve, dismiss, reopen). Empty means messages carry no buttons. Not used by email destinations.
        */
       status_buttons: string[];
+      /**
+       * Included Severities
+       * @description Tag severities whose alerts are delivered to this destination (high, medium, low). Alerts from classification-axis rules carry no severity and are delivered regardless of this set.
+       */
+      included_severities: string[];
+      /**
+       * Message Format
+       * @description Slack/Telegram message layout: full (default) or compact. Not used by email destinations.
+       */
+      message_format: string;
       /** Route Label Key */
       route_label_key: string | null;
       /** Route Label Values */
@@ -2218,6 +2268,19 @@ export interface components {
       /** Matched Value */
       matched_value?: string | null;
     };
+    /**
+     * AlertSeverityType
+     * @description How serious the signal behind an alert is.
+     *
+     *     Mirrors ``checking.TagSeverity`` by value but is owned by the
+     *     notifications domain, so the read-side boundary stays clean (same
+     *     pattern as :class:`NotifiableAlertStatus` mirroring
+     *     ``alerting.AlertStatus``). The value comes from the tag definition;
+     *     classification-axis alerts (iab_v3 / ai_category / brand /
+     *     custom_taxonomy) have no tag definition and carry no severity.
+     * @enum {string}
+     */
+    AlertSeverityType: "high" | "medium" | "low";
     /**
      * AlertStatsResponse
      * @description Aggregated alert counts by status.
@@ -2525,6 +2588,11 @@ export interface components {
        */
       ad_formats?: components["schemas"]["AdKind"][] | null;
       /**
+       * Check Publisher Page
+       * @description Only valid with ad_discovery=true. When true, the publisher page itself is analysed fully. When false (the create default), the publisher page runs reputation and antivirus only — AI analysis, client rules, classification and behavioural tags are skipped on that page. Discovered ads and their landings are always checked fully. Screenshot and HTML of the publisher page are always saved.
+       * @default false
+       */
+      /**
        * Repeat Count
        * @description How many times to scan this combination. Each repeat is a full scan with its own report and its own billing.
        * @default 1
@@ -2744,6 +2812,10 @@ export interface components {
       max_discovered_ads?: number | null;
       /** Ad Formats */
       ad_formats?: components["schemas"]["DiscoveryAdFormat"][] | null;
+      /**
+       * Check Publisher Page
+       * @default false
+       */
       /** Country Codes */
       country_codes: string[];
       /**
@@ -2883,6 +2955,11 @@ export interface components {
        * @description Which ad formats each discovery run captures: banner, video and/or pop (pop covers both pop-unders and tab-unders), each at most once. A format left out is neither captured nor billed — e.g. ['pop'] checks the page's pops without screenshotting or clicking its banners; a tab-under the page forces on its own is still reported as a pop. Only valid when campaign_type is 'ad_discovery'. Omit to capture every format; on update, send null to go back to every format.
        */
       ad_formats?: components["schemas"]["DiscoveryAdFormat"][] | null;
+      /**
+       * Check Publisher Page
+       * @description Ad discovery only. When true, the publisher page itself is analysed fully (AI, client rules, classification, behavioural tags) in addition to reputation and antivirus. When false (the create default), the publisher page still gets reputation and antivirus, and screenshot/HTML are still saved, but AI analysis, client rules, classification and behavioural tags are skipped on that page. Ads found on the page and their landing pages are always checked fully. Existing campaigns keep true until changed.
+       * @default false
+       */
       /** Country Codes */
       country_codes: string[];
       /** Group Id */
@@ -3089,6 +3166,11 @@ export interface components {
        * @description Which ad formats the discovery run captures: banner, video and/or pop (pop covers both pop-unders and tab-unders), each at most once. A format left out is neither captured nor billed — e.g. ['pop'] checks the page's pops without screenshotting or clicking its banners; a tab-under the page forces on its own is still reported as a pop. Only valid together with ad_discovery. Omit to capture every format.
        */
       ad_formats?: components["schemas"]["AdKind"][] | null;
+      /**
+       * Check Publisher Page
+       * @description Only valid with ad_discovery=true. When true, the publisher page itself is analysed fully. When false (the create default), the publisher page runs reputation and antivirus only — AI analysis, client rules, classification and behavioural tags are skipped on that page. Discovered ads and their landings are always checked fully. Screenshot and HTML of the publisher page are always saved.
+       * @default false
+       */
       /**
        * Repeat Count
        * @description How many times to scan this combination. Each repeat is a full scan with its own report and its own billing.
@@ -3731,6 +3813,17 @@ export interface components {
       /** Is Active */
       is_active: boolean;
     };
+    /**
+     * MessageFormatType
+     * @description How much of an alert a Slack/Telegram message shows.
+     *
+     *     ``FULL`` is the historical layout (header, field grid, report
+     *     block, labels block, button row). ``COMPACT`` is a one-to-two line
+     *     summary whose status buttons live in the Slack ``⋯`` overflow menu
+     *     and in one Telegram inline-keyboard row. Email ignores it.
+     * @enum {string}
+     */
+    MessageFormatType: "full" | "compact";
     /**
      * OrgResponse
      * @description Organization details returned to clients.
@@ -4765,6 +4858,10 @@ export interface components {
        * @default false
        */
       ad_discovery: boolean;
+      /**
+       * Check Publisher Page
+       * @description Snapshot: whether this scan ran a full publisher-page analysis. Required with no DTO default — migrated rows are true, and a forgotten constructor argument must not silently report a full-check scan as lite. Meaningful for ad-discovery parents; children and non-discovery scans store false.
+       */
       /** Max Discovered Ads */
       max_discovered_ads?: number | null;
       /** Ad Formats */
@@ -5112,6 +5209,48 @@ export interface components {
       is_default: boolean;
     };
     /**
+     * SetDestinationIncludedSeveritiesRequest
+     * @description Body for ``PATCH .../destinations/{id}/included-severities``.
+     *
+     *     Pydantic validates each value against :class:`AlertSeverityType`
+     *     (422 on an unknown severity). At least one severity must be kept:
+     *     an empty set would silently mute the destination (unlike
+     *     ``included_statuses``, where an empty list is the documented mute).
+     */
+    SetDestinationIncludedSeveritiesRequest: {
+      /**
+       * Included Severities
+       * @description Tag severities whose alerts are delivered to this destination: any of high, medium, low. Replaces the whole set; at least one level must stay selected. Alerts from classification-axis rules (iab_v3 / ai_category / brand / custom_taxonomy) carry no severity and are delivered regardless of this set.
+       */
+      included_severities: components["schemas"]["AlertSeverityType"][];
+    };
+    /**
+     * SetDestinationMessageFormatRequest
+     * @description Body for ``PATCH .../destinations/{id}/message-format``.
+     *
+     *     Pydantic validates the value against :class:`MessageFormatType`
+     *     (422 on an unknown format).
+     */
+    SetDestinationMessageFormatRequest: {
+      /** @description Slack/Telegram message layout: full (default) or compact. Compact renders a one-to-two line summary, moves Slack status buttons into the overflow menu and disables Telegram link previews. */
+      message_format: components["schemas"]["MessageFormatType"];
+    };
+    /**
+     * SetDestinationStatusButtonsRequest
+     * @description Body for ``PATCH .../destinations/{id}/status-buttons``.
+     *
+     *     Pydantic validates each value against :class:`StatusActionType`
+     *     (422 on an unknown value, including alert-status words such as
+     *     ``open``). An empty list sends messages without buttons.
+     */
+    SetDestinationStatusButtonsRequest: {
+      /**
+       * Status Buttons
+       * @description Status buttons shown in this destination's Slack and Telegram alert messages: any of escalate, resolve, dismiss, reopen. Only the buttons that are also valid for the alert's current status are shown; an empty list sends messages without buttons. Replaces the whole set; at most four items. Has no effect on email destinations.
+       */
+      status_buttons: components["schemas"]["StatusActionType"][];
+    };
+    /**
      * SetDestinationVersionRequest
      * @description Body for ``PATCH /api/internal/alert-notifications/destinations/{id}/version``.
      */
@@ -5126,6 +5265,17 @@ export interface components {
       /** Slugs */
       slugs: string[];
     };
+    /**
+     * StatusActionType
+     * @description One button of the Slack / Telegram status row, named by its verb.
+     *
+     *     Distinct from :class:`NotifiableAlertStatus`: the verbs name what the
+     *     user does (``reopen``), the statuses name where the alert ends up
+     *     (``open``). The mapping lives next to the transition table in
+     *     ``_status_actions.py``.
+     * @enum {string}
+     */
+    StatusActionType: "escalate" | "resolve" | "dismiss" | "reopen";
     /**
      * SubRequestResponse
      * @description One sub-request node with recursive children (initiator tree).
@@ -5145,21 +5295,6 @@ export interface components {
       timestamp_ms: number;
       /** Children */
       children?: components["schemas"]["SubRequestResponse"][];
-    };
-    /**
-     * SetDestinationStatusButtonsRequest
-     * @description Body for ``PATCH .../destinations/{id}/status-buttons``.
-     *
-     *     Pydantic validates each value against :class:`StatusActionType`
-     *     (422 on an unknown value, including alert-status words such as
-     *     ``open``). An empty list sends messages without buttons.
-     */
-    SetDestinationStatusButtonsRequest: {
-      /**
-       * Status Buttons
-       * @description Status buttons shown in this destination's Slack and Telegram alert messages: any of escalate, resolve, dismiss, reopen. Only the buttons that are also valid for the alert's current status are shown; an empty list sends messages without buttons. Replaces the whole set; at most four items. Has no effect on email destinations.
-       */
-      status_buttons: components["schemas"]["StatusActionType"][];
     };
     /**
      * TagDefinitionDetailResponse
@@ -5184,7 +5319,10 @@ export interface components {
       visibility: string;
       /** Severity */
       severity: string;
-      /** Scans Count */
+      /**
+       * Scans Count
+       * @description Scans carrying this tag in the caller's organization. In the list endpoint it is a snapshot recomputed every 30 minutes, so it may lag up to 30 minutes; the single-tag endpoint returns the current count.
+       */
       scans_count: number;
       /** Rules Count */
       rules_count: number;
@@ -5198,17 +5336,6 @@ export interface components {
       /** Linked Rules */
       linked_rules?: components["schemas"]["LinkedRuleResponse"][];
     };
-    /**
-     * StatusActionType
-     * @description One button of the Slack / Telegram status row, named by its verb.
-     *
-     *     Distinct from :class:`NotifiableAlertStatus`: the verbs name what the
-     *     user does (``reopen``), the statuses name where the alert ends up
-     *     (``open``). The mapping lives next to the transition table in
-     *     ``_status_actions.py``.
-     * @enum {string}
-     */
-    StatusActionType: "escalate" | "resolve" | "dismiss" | "reopen";
     /**
      * TagDefinitionWithStatsResponse
      * @description Tag definition enriched with scans and rules counts.
@@ -5237,7 +5364,10 @@ export interface components {
       visibility: string;
       /** Severity */
       severity: string;
-      /** Scans Count */
+      /**
+       * Scans Count
+       * @description Scans carrying this tag in the caller's organization. In the list endpoint it is a snapshot recomputed every 30 minutes, so it may lag up to 30 minutes; the single-tag endpoint returns the current count.
+       */
       scans_count: number;
       /** Rules Count */
       rules_count: number;
@@ -5414,6 +5544,10 @@ export interface components {
        * @description Which ad formats each discovery run captures: banner, video and/or pop (pop covers both pop-unders and tab-unders), each at most once. A format left out is neither captured nor billed — e.g. ['pop'] checks the page's pops without screenshotting or clicking its banners; a tab-under the page forces on its own is still reported as a pop. Only valid when campaign_type is 'ad_discovery'. Omit to capture every format; on update, send null to go back to every format.
        */
       ad_formats?: components["schemas"]["DiscoveryAdFormat"][] | null;
+      /**
+       * Check Publisher Page
+       * @description Ad discovery only. When true, the publisher page itself is analysed fully (AI, client rules, classification, behavioural tags) in addition to reputation and antivirus. When false (the create default), the publisher page still gets reputation and antivirus, and screenshot/HTML are still saved, but AI analysis, client rules, classification and behavioural tags are skipped on that page. Ads found on the page and their landing pages are always checked fully. Existing campaigns keep true until changed.
+       */
       /** Country Codes */
       country_codes?: string[] | null;
       /** Group Id */
@@ -9045,6 +9179,72 @@ export interface operations {
     requestBody: {
       content: {
         "application/json": components["schemas"]["SetDestinationStatusButtonsRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  set_destination_included_severities_api_v1_alert_notifications_destinations__destination_id__included_severities_patch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        destination_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SetDestinationIncludedSeveritiesRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  set_destination_message_format_api_v1_alert_notifications_destinations__destination_id__message_format_patch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        destination_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SetDestinationMessageFormatRequest"];
       };
     };
     responses: {

@@ -14,6 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `set_alert_destination_included_severities` chooses which tag
+  severities (high, medium, low) a destination is notified about — at
+  least one level must stay selected; classification-rule alerts carry
+  no severity and are delivered regardless.
+- `set_alert_destination_message_format` switches a Slack or Telegram
+  destination between the full layout and the compact one-line summary.
+  `list_alert_destinations` also returns `included_severities` and
+  `message_format`. Requires the api release with KAMIAD-271.
 - `set_alert_destination_status_buttons` chooses which of escalate, resolve,
   dismiss and reopen a Slack or Telegram destination shows in its alert
   messages. `list_alert_destinations` also returns `status_buttons`.

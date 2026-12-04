@@ -1271,6 +1271,8 @@ const AlertNotificationDestinationResponse = z
     included_label_keys: z.array(z.string()),
     included_statuses: z.array(z.string()),
     status_buttons: z.array(z.string()),
+    included_severities: z.array(z.string()),
+    message_format: z.string(),
     route_label_key: z.union([z.string(), z.null()]),
     route_label_values: z.array(z.string()),
     created_at: z.string().datetime({ offset: true }),
@@ -1281,6 +1283,14 @@ const SetDestinationVersionRequest = z.object({ version: AlertNotificationVersio
 const StatusActionType = z.enum(["escalate", "resolve", "dismiss", "reopen"]);
 const SetDestinationStatusButtonsRequest = z
   .object({ status_buttons: z.array(StatusActionType).max(4) })
+  .passthrough();
+const AlertSeverityType = z.enum(["high", "medium", "low"]);
+const SetDestinationIncludedSeveritiesRequest = z
+  .object({ included_severities: z.array(AlertSeverityType).min(1).max(3) })
+  .passthrough();
+const MessageFormatType = z.enum(["full", "compact"]);
+const SetDestinationMessageFormatRequest = z
+  .object({ message_format: MessageFormatType })
   .passthrough();
 const CampaignOverrideMode = z.enum(["inherit", "override", "silence"]);
 const CampaignOverridesResponse = z
@@ -1550,6 +1560,10 @@ export const schemas = {
   SetDestinationVersionRequest,
   StatusActionType,
   SetDestinationStatusButtonsRequest,
+  AlertSeverityType,
+  SetDestinationIncludedSeveritiesRequest,
+  MessageFormatType,
+  SetDestinationMessageFormatRequest,
   CampaignOverrideMode,
   CampaignOverridesResponse,
   SetCampaignOverridesRequest,

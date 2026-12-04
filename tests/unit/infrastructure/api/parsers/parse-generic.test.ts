@@ -465,6 +465,8 @@ describe("parseAlertDestination", () => {
     email_address: null,
     included_label_keys: ["env"],
     status_buttons: ["resolve"],
+    included_severities: ["high", "low"],
+    message_format: "compact",
     route_label_key: "dspName",
     route_label_values: ["RichAds"],
     created_at: TS,
@@ -486,6 +488,17 @@ describe("parseAlertDestination", () => {
     ).toEqual([]);
     const { status_buttons: _omit, ...legacy } = VALID;
     expect(parseAlertDestination(legacy)._unsafeUnwrap().status_buttons).toBeUndefined();
+  });
+  it("keeps included_severities / message_format and tolerates an API that omits them", () => {
+    expect(parseAlertDestination(VALID)._unsafeUnwrap().included_severities).toEqual([
+      "high",
+      "low",
+    ]);
+    expect(parseAlertDestination(VALID)._unsafeUnwrap().message_format).toBe("compact");
+    const { included_severities: _sev, message_format: _fmt, ...legacy } = VALID;
+    const parsed = parseAlertDestination(legacy)._unsafeUnwrap();
+    expect(parsed.included_severities).toBeUndefined();
+    expect(parsed.message_format).toBeUndefined();
   });
   it("rejects on missing required (channel)", () => {
     const { channel: _omit, ...rest } = VALID;

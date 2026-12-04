@@ -1140,7 +1140,9 @@ export type AlertNotificationDestinationResponse = Pick<
   | "updated_at"
 > &
   LabelRouteResponse &
-  StatusButtonsResponse;
+  StatusButtonsResponse &
+  SeverityFilterResponse &
+  MessageFormatResponse;
 
 /**
  * Label-routing fields ship in the same release as the tools that read them,
@@ -1159,6 +1161,19 @@ interface LabelRouteResponse {
  */
 interface StatusButtonsResponse {
   readonly status_buttons?: readonly string[];
+}
+
+/**
+ * `included_severities` / `message_format` are optional for the same
+ * reason: an API that predates KAMIAD-271 omits them, and
+ * `list_alert_destinations` must still parse.
+ */
+interface SeverityFilterResponse {
+  readonly included_severities?: readonly string[];
+}
+
+interface MessageFormatResponse {
+  readonly message_format?: "full" | "compact";
 }
 
 interface RoutingLabelKeyResponse {
@@ -1185,6 +1200,16 @@ export type SetDestinationVersionRequest = Pick<S["SetDestinationVersionRequest"
 export type SetDestinationStatusButtonsRequest = Pick<
   S["SetDestinationStatusButtonsRequest"],
   "status_buttons"
+>;
+
+export type SetDestinationIncludedSeveritiesRequest = Pick<
+  S["SetDestinationIncludedSeveritiesRequest"],
+  "included_severities"
+>;
+
+export type SetDestinationMessageFormatRequest = Pick<
+  S["SetDestinationMessageFormatRequest"],
+  "message_format"
 >;
 
 export type SetCampaignOverridesRequest = Pick<
@@ -1726,6 +1751,16 @@ export interface ApiGateway {
   setAlertDestinationStatusButtons(
     id: string,
     body: SetDestinationStatusButtonsRequest
+  ): Promise<Result<null, ApiError>>;
+  /** API returns 204 No Content; gateway surfaces `null` on success. */
+  setAlertDestinationIncludedSeverities(
+    id: string,
+    body: SetDestinationIncludedSeveritiesRequest
+  ): Promise<Result<null, ApiError>>;
+  /** API returns 204 No Content; gateway surfaces `null` on success. */
+  setAlertDestinationMessageFormat(
+    id: string,
+    body: SetDestinationMessageFormatRequest
   ): Promise<Result<null, ApiError>>;
   getCampaignAlertOverrides(
     campaignId: string
