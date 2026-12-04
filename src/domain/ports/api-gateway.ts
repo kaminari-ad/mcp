@@ -1139,7 +1139,8 @@ export type AlertNotificationDestinationResponse = Pick<
   | "created_at"
   | "updated_at"
 > &
-  LabelRouteResponse;
+  LabelRouteResponse &
+  StatusButtonsResponse;
 
 /**
  * Label-routing fields ship in the same release as the tools that read them,
@@ -1150,6 +1151,14 @@ export type AlertNotificationDestinationResponse = Pick<
 interface LabelRouteResponse {
   readonly route_label_key?: string | null;
   readonly route_label_values?: readonly string[];
+}
+
+/**
+ * `status_buttons` is extended as optional for the same reason: an API that
+ * predates KAMIAD-270 omits it, and `list_alert_destinations` must still parse.
+ */
+interface StatusButtonsResponse {
+  readonly status_buttons?: readonly string[];
 }
 
 interface RoutingLabelKeyResponse {
@@ -1172,6 +1181,11 @@ export type TestWebhookResponse = Pick<
 >;
 
 export type SetDestinationVersionRequest = Pick<S["SetDestinationVersionRequest"], "version">;
+
+export type SetDestinationStatusButtonsRequest = Pick<
+  S["SetDestinationStatusButtonsRequest"],
+  "status_buttons"
+>;
 
 export type SetCampaignOverridesRequest = Pick<
   S["SetCampaignOverridesRequest"],
@@ -1707,6 +1721,11 @@ export interface ApiGateway {
   setAlertDestinationVersion(
     id: string,
     body: SetDestinationVersionRequest
+  ): Promise<Result<null, ApiError>>;
+  /** API returns 204 No Content; gateway surfaces `null` on success. */
+  setAlertDestinationStatusButtons(
+    id: string,
+    body: SetDestinationStatusButtonsRequest
   ): Promise<Result<null, ApiError>>;
   getCampaignAlertOverrides(
     campaignId: string

@@ -89,6 +89,7 @@ import type {
   ScanTagResponse,
   ScanTileResponse,
   SetCampaignOverridesRequest,
+  SetDestinationStatusButtonsRequest,
   SetDestinationVersionRequest,
   TagDefinitionDetailResponse,
   TagDefinitionResponse,
@@ -332,6 +333,11 @@ type Call =
       readonly id: string;
       readonly body: SetDestinationVersionRequest;
     }
+  | {
+      readonly method: "setAlertDestinationStatusButtons";
+      readonly id: string;
+      readonly body: SetDestinationStatusButtonsRequest;
+    }
   | { readonly method: "getCampaignAlertOverrides"; readonly campaignId: string }
   | {
       readonly method: "setCampaignAlertOverrides";
@@ -452,6 +458,7 @@ export interface FakeApiGatewayState {
     listAlertDestinations?: Result<readonly AlertNotificationDestinationResponse[], ApiError>;
     deleteAlertDestination?: Result<null, ApiError>;
     setAlertDestinationVersion?: Result<null, ApiError>;
+    setAlertDestinationStatusButtons?: Result<null, ApiError>;
     getCampaignAlertOverrides?: Result<CampaignOverridesResponse, ApiError>;
     setCampaignAlertOverrides?: Result<null, ApiError>;
   };
@@ -746,6 +753,7 @@ const DEFAULT_ALERT_DESTINATION: AlertNotificationDestinationResponse = {
   telegram_chat_type: null,
   email_address: null,
   included_label_keys: [],
+  status_buttons: ["escalate", "resolve", "dismiss", "reopen"],
   route_label_key: null,
   route_label_values: [],
   created_at: "2026-05-16T00:00:00Z",
@@ -1673,6 +1681,11 @@ export function createFakeApiGateway(): ApiGateway & { readonly state: FakeApiGa
       push({ method: "setAlertDestinationVersion", id, body });
       await Promise.resolve();
       return state.responses.setAlertDestinationVersion ?? ok<null, ApiError>(null);
+    },
+    async setAlertDestinationStatusButtons(id, body) {
+      push({ method: "setAlertDestinationStatusButtons", id, body });
+      await Promise.resolve();
+      return state.responses.setAlertDestinationStatusButtons ?? ok<null, ApiError>(null);
     },
     async getCampaignAlertOverrides(campaignId) {
       push({ method: "getCampaignAlertOverrides", campaignId });

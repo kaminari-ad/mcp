@@ -464,6 +464,7 @@ describe("parseAlertDestination", () => {
     telegram_chat_type: null,
     email_address: null,
     included_label_keys: ["env"],
+    status_buttons: ["resolve"],
     route_label_key: "dspName",
     route_label_values: ["RichAds"],
     created_at: TS,
@@ -477,6 +478,14 @@ describe("parseAlertDestination", () => {
     const parsed = parseAlertDestination(legacy)._unsafeUnwrap();
     expect(parsed.route_label_key).toBeUndefined();
     expect(parsed.route_label_values).toBeUndefined();
+  });
+  it("keeps status_buttons, an empty list included, and tolerates an API that omits it", () => {
+    expect(parseAlertDestination(VALID)._unsafeUnwrap().status_buttons).toEqual(["resolve"]);
+    expect(
+      parseAlertDestination({ ...VALID, status_buttons: [] })._unsafeUnwrap().status_buttons
+    ).toEqual([]);
+    const { status_buttons: _omit, ...legacy } = VALID;
+    expect(parseAlertDestination(legacy)._unsafeUnwrap().status_buttons).toBeUndefined();
   });
   it("rejects on missing required (channel)", () => {
     const { channel: _omit, ...rest } = VALID;

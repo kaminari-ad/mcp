@@ -30,6 +30,7 @@ import { updateUserRoleTool } from "./tools/account/update-user-role.tool.js";
 import { deleteAlertDestinationTool } from "./tools/alert-notifications/delete-alert-destination.tool.js";
 import { getCampaignAlertOverridesTool } from "./tools/alert-notifications/get-campaign-alert-overrides.tool.js";
 import { listAlertDestinationsTool } from "./tools/alert-notifications/list-alert-destinations.tool.js";
+import { setAlertDestinationStatusButtonsTool } from "./tools/alert-notifications/set-alert-destination-status-buttons.tool.js";
 import { setAlertDestinationVersionTool } from "./tools/alert-notifications/set-alert-destination-version.tool.js";
 import { setCampaignAlertOverridesTool } from "./tools/alert-notifications/set-campaign-alert-overrides.tool.js";
 import { bulkUpdateAlertStatusTool } from "./tools/alerts/bulk-update-alert-status.tool.js";
@@ -256,6 +257,7 @@ export function registerAllTools(register: RegisterTool): void {
   register(listAlertDestinationsTool);
   register(deleteAlertDestinationTool);
   register(setAlertDestinationVersionTool);
+  register(setAlertDestinationStatusButtonsTool);
   register(getCampaignAlertOverridesTool);
   register(setCampaignAlertOverridesTool);
 }

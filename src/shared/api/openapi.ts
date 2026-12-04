@@ -1837,6 +1837,26 @@ export interface paths {
     patch: operations["set_destination_version_api_v1_alert_notifications_destinations__destination_id__version_patch"];
     trace?: never;
   };
+  "/api/v1/alert-notifications/destinations/{destination_id}/status-buttons": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /**
+     * Set Destination Status Buttons
+     * @description Replace which status buttons (escalate, resolve, dismiss, reopen) the destination shows.
+     */
+    patch: operations["set_destination_status_buttons_api_v1_alert_notifications_destinations__destination_id__status_buttons_patch"];
+    trace?: never;
+  };
   "/api/v1/alert-notifications/campaigns/{campaign_id}/overrides": {
     parameters: {
       query?: never;
@@ -2093,6 +2113,11 @@ export interface components {
       included_label_keys: string[];
       /** Included Statuses */
       included_statuses: string[];
+      /**
+       * Status Buttons
+       * @description Status buttons shown in this destination's Slack and Telegram alert messages (escalate, resolve, dismiss, reopen). Empty means messages carry no buttons. Not used by email destinations.
+       */
+      status_buttons: string[];
       /** Route Label Key */
       route_label_key: string | null;
       /** Route Label Values */
@@ -5122,6 +5147,21 @@ export interface components {
       children?: components["schemas"]["SubRequestResponse"][];
     };
     /**
+     * SetDestinationStatusButtonsRequest
+     * @description Body for ``PATCH .../destinations/{id}/status-buttons``.
+     *
+     *     Pydantic validates each value against :class:`StatusActionType`
+     *     (422 on an unknown value, including alert-status words such as
+     *     ``open``). An empty list sends messages without buttons.
+     */
+    SetDestinationStatusButtonsRequest: {
+      /**
+       * Status Buttons
+       * @description Status buttons shown in this destination's Slack and Telegram alert messages: any of escalate, resolve, dismiss, reopen. Only the buttons that are also valid for the alert's current status are shown; an empty list sends messages without buttons. Replaces the whole set; at most four items. Has no effect on email destinations.
+       */
+      status_buttons: components["schemas"]["StatusActionType"][];
+    };
+    /**
      * TagDefinitionDetailResponse
      * @description Tag definition with full list of linked custom rules.
      */
@@ -5158,6 +5198,17 @@ export interface components {
       /** Linked Rules */
       linked_rules?: components["schemas"]["LinkedRuleResponse"][];
     };
+    /**
+     * StatusActionType
+     * @description One button of the Slack / Telegram status row, named by its verb.
+     *
+     *     Distinct from :class:`NotifiableAlertStatus`: the verbs name what the
+     *     user does (``reopen``), the statuses name where the alert ends up
+     *     (``open``). The mapping lives next to the transition table in
+     *     ``_status_actions.py``.
+     * @enum {string}
+     */
+    StatusActionType: "escalate" | "resolve" | "dismiss" | "reopen";
     /**
      * TagDefinitionWithStatsResponse
      * @description Tag definition enriched with scans and rules counts.
@@ -8961,6 +9012,39 @@ export interface operations {
     requestBody: {
       content: {
         "application/json": components["schemas"]["SetDestinationVersionRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  set_destination_status_buttons_api_v1_alert_notifications_destinations__destination_id__status_buttons_patch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        destination_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SetDestinationStatusButtonsRequest"];
       };
     };
     responses: {

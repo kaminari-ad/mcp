@@ -113,6 +113,7 @@ import type {
   ScanTagResponse,
   ScanTileResponse,
   SetCampaignOverridesRequest,
+  SetDestinationStatusButtonsRequest,
   SetDestinationVersionRequest,
   TagDefinitionDetailResponse,
   TagDefinitionResponse,
@@ -1454,6 +1455,17 @@ export function createHttpApiGateway(config: HttpApiGatewayConfig): ApiGateway {
       return call(
         "PATCH",
         "/api/v1/alert-notifications/destinations/{destination_id}/version",
+        { params: { path: { destination_id: id } }, body },
+        parseEmpty
+      );
+    },
+    async setAlertDestinationStatusButtons(
+      id: string,
+      body: SetDestinationStatusButtonsRequest
+    ): Promise<Result<null, ApiError>> {
+      return call(
+        "PATCH",
+        "/api/v1/alert-notifications/destinations/{destination_id}/status-buttons",
         { params: { path: { destination_id: id } }, body },
         parseEmpty
       );
