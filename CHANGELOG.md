@@ -1697,7 +1697,8 @@ Initial public release. The first version that ships to npm under
   need them.
 - Invoice PDF fetcher — same reason.
 
-[Unreleased]: https://github.com/kaminari-ad/mcp/compare/v0.28.5...HEAD
+[Unreleased]: https://github.com/kaminari-ad/mcp/compare/v0.29.0...HEAD
+[0.29.0]: https://github.com/kaminari-ad/mcp/compare/v0.28.5...v0.29.0
 [0.28.5]: https://github.com/kaminari-ad/mcp/compare/v0.28.0...v0.28.5
 [0.28.0]: https://github.com/kaminari-ad/mcp/compare/v0.27.2...v0.28.0
 [0.15.0]: https://github.com/kaminari-ad/mcp/compare/v0.14.1...v0.15.0
