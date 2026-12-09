@@ -48,10 +48,30 @@ vulnerabilities:
     paths:
       - usr/local/lib/node_modules/npm/node_modules/sigstore/package.json
     statement: sigstore 3.1.0 bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-137197
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/cross-spawn/package.json
+    statement: cross-spawn 7.0.6 bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-137198
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/cross-spawn/package.json
+    statement: cross-spawn 7.0.6 bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
   - id: CVE-2026-137199
     paths:
       - usr/local/lib/node_modules/npm/node_modules/cross-spawn/package.json
     statement: cross-spawn 7.0.6 bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-140118
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/tar/package.json
+    statement: tar 7.5.22 bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-140119
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/tar/package.json
+    statement: tar 7.5.22 bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-140229
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/tar/package.json
+    statement: tar 7.5.22 bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
   - id: CVE-2026-140230
     paths:
       - usr/local/lib/node_modules/npm/node_modules/tar/package.json
