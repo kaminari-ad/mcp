@@ -89,6 +89,8 @@ import type {
   ScanTagResponse,
   ScanTileResponse,
   SetCampaignOverridesRequest,
+  SetDestinationIncludedSeveritiesRequest,
+  SetDestinationMessageFormatRequest,
   SetDestinationStatusButtonsRequest,
   SetDestinationVersionRequest,
   TagDefinitionDetailResponse,
@@ -338,6 +340,16 @@ type Call =
       readonly id: string;
       readonly body: SetDestinationStatusButtonsRequest;
     }
+  | {
+      readonly method: "setAlertDestinationIncludedSeverities";
+      readonly id: string;
+      readonly body: SetDestinationIncludedSeveritiesRequest;
+    }
+  | {
+      readonly method: "setAlertDestinationMessageFormat";
+      readonly id: string;
+      readonly body: SetDestinationMessageFormatRequest;
+    }
   | { readonly method: "getCampaignAlertOverrides"; readonly campaignId: string }
   | {
       readonly method: "setCampaignAlertOverrides";
@@ -459,6 +471,8 @@ export interface FakeApiGatewayState {
     deleteAlertDestination?: Result<null, ApiError>;
     setAlertDestinationVersion?: Result<null, ApiError>;
     setAlertDestinationStatusButtons?: Result<null, ApiError>;
+    setAlertDestinationIncludedSeverities?: Result<null, ApiError>;
+    setAlertDestinationMessageFormat?: Result<null, ApiError>;
     getCampaignAlertOverrides?: Result<CampaignOverridesResponse, ApiError>;
     setCampaignAlertOverrides?: Result<null, ApiError>;
   };
@@ -1686,6 +1700,16 @@ export function createFakeApiGateway(): ApiGateway & { readonly state: FakeApiGa
       push({ method: "setAlertDestinationStatusButtons", id, body });
       await Promise.resolve();
       return state.responses.setAlertDestinationStatusButtons ?? ok<null, ApiError>(null);
+    },
+    async setAlertDestinationIncludedSeverities(id, body) {
+      push({ method: "setAlertDestinationIncludedSeverities", id, body });
+      await Promise.resolve();
+      return state.responses.setAlertDestinationIncludedSeverities ?? ok<null, ApiError>(null);
+    },
+    async setAlertDestinationMessageFormat(id, body) {
+      push({ method: "setAlertDestinationMessageFormat", id, body });
+      await Promise.resolve();
+      return state.responses.setAlertDestinationMessageFormat ?? ok<null, ApiError>(null);
     },
     async getCampaignAlertOverrides(campaignId) {
       push({ method: "getCampaignAlertOverrides", campaignId });

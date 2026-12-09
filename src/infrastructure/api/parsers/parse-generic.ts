@@ -332,6 +332,8 @@ const AlertDestinationSchema = schemas.AlertNotificationDestinationResponse.pick
     route_label_key: z.string().nullable().optional(),
     route_label_values: z.array(z.string()).optional(),
     status_buttons: z.array(z.string()).optional(),
+    included_severities: z.array(z.string()).optional(),
+    message_format: z.enum(["full", "compact"]).optional(),
   })
   .strip();
 

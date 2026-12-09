@@ -172,6 +172,7 @@ const CreateScanRequest = z
     ad_discovery: z.boolean().optional().default(false),
     max_discovered_ads: z.union([z.number(), z.null()]).optional(),
     ad_formats: z.union([z.array(AdKind), z.null()]).optional(),
+    check_publisher_page: z.boolean().optional().default(false),
     repeat_count: z.number().int().gte(1).optional().default(1),
     repeat_mode: RepeatModeType.optional(),
     retry_max_attempts: z.number().int().gte(0).optional().default(0),
@@ -295,6 +296,7 @@ const ScanResponse = z
     status: ScanStatus,
     parent_scan_id: z.union([z.string(), z.null()]).optional(),
     ad_discovery: z.boolean().optional().default(false),
+    check_publisher_page: z.boolean(),
     max_discovered_ads: z.union([z.number(), z.null()]).optional(),
     ad_formats: z.union([z.array(AdKind), z.null()]).optional(),
     slot_index: z.union([z.number(), z.null()]).optional(),
@@ -399,6 +401,7 @@ const BulkScanRequest = z
     ad_discovery: z.boolean().optional().default(false),
     max_discovered_ads: z.union([z.number(), z.null()]).optional(),
     ad_formats: z.union([z.array(AdKind), z.null()]).optional(),
+    check_publisher_page: z.boolean().optional().default(false),
     repeat_count: z.number().int().gte(1).optional().default(1),
     repeat_mode: RepeatModeType.optional(),
     retry_max_attempts: z.number().int().gte(0).optional().default(0),
@@ -494,6 +497,7 @@ const CreateCampaignRequest = z
     ignore_first_n_domains: z.number().int().gte(0).lte(5).optional().default(0),
     max_discovered_ads: z.union([z.number(), z.null()]).optional(),
     ad_formats: z.union([z.array(DiscoveryAdFormat), z.null()]).optional(),
+    check_publisher_page: z.boolean().optional().default(false),
     country_codes: z.array(z.string()).min(1),
     group_id: z.union([z.string(), z.null()]).optional(),
     emulator_categories: z.array(z.string()).optional(),
@@ -537,6 +541,7 @@ const CampaignResponse = z
     ignore_first_n_domains: z.number().int().optional().default(0),
     max_discovered_ads: z.union([z.number(), z.null()]).optional(),
     ad_formats: z.union([z.array(DiscoveryAdFormat), z.null()]).optional(),
+    check_publisher_page: z.boolean().optional().default(false),
     country_codes: z.array(z.string()),
     group_id: z.guid(),
     emulator_selection: EmulatorSelectionResponse,
@@ -589,6 +594,7 @@ const UpdateCampaignRequest = z
     ignore_first_n_domains: z.number().int().gte(0).lte(5).default(0),
     max_discovered_ads: z.union([z.number(), z.null()]),
     ad_formats: z.union([z.array(DiscoveryAdFormat), z.null()]),
+    check_publisher_page: z.union([z.boolean(), z.null()]),
     country_codes: z.union([z.array(z.string()), z.null()]),
     group_id: z.union([z.string(), z.null()]),
     emulator_categories: z.union([z.array(z.string()), z.null()]),
@@ -1271,6 +1277,8 @@ const AlertNotificationDestinationResponse = z
     included_label_keys: z.array(z.string()),
     included_statuses: z.array(z.string()),
     status_buttons: z.array(z.string()),
+    included_severities: z.array(z.string()),
+    message_format: z.string(),
     route_label_key: z.union([z.string(), z.null()]),
     route_label_values: z.array(z.string()),
     created_at: z.string().datetime({ offset: true }),
@@ -1281,6 +1289,14 @@ const SetDestinationVersionRequest = z.object({ version: AlertNotificationVersio
 const StatusActionType = z.enum(["escalate", "resolve", "dismiss", "reopen"]);
 const SetDestinationStatusButtonsRequest = z
   .object({ status_buttons: z.array(StatusActionType).max(4) })
+  .passthrough();
+const AlertSeverityType = z.enum(["high", "medium", "low"]);
+const SetDestinationIncludedSeveritiesRequest = z
+  .object({ included_severities: z.array(AlertSeverityType).min(1).max(3) })
+  .passthrough();
+const MessageFormatType = z.enum(["full", "compact"]);
+const SetDestinationMessageFormatRequest = z
+  .object({ message_format: MessageFormatType })
   .passthrough();
 const CampaignOverrideMode = z.enum(["inherit", "override", "silence"]);
 const CampaignOverridesResponse = z
@@ -1550,6 +1566,10 @@ export const schemas = {
   SetDestinationVersionRequest,
   StatusActionType,
   SetDestinationStatusButtonsRequest,
+  AlertSeverityType,
+  SetDestinationIncludedSeveritiesRequest,
+  MessageFormatType,
+  SetDestinationMessageFormatRequest,
   CampaignOverrideMode,
   CampaignOverridesResponse,
   SetCampaignOverridesRequest,

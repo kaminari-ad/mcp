@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.29.0] - 2026-12-04
+
+> Requires the api release with KAMIAD-271.
+
+### Added
+
+- `set_alert_destination_included_severities` chooses which tag
+  severities (high, medium, low) a destination is notified about — at
+  least one level must stay selected; classification-rule alerts carry
+  no severity and are delivered regardless.
+- `set_alert_destination_message_format` switches a Slack or Telegram
+  destination between the full layout and the compact one-line summary.
+  `list_alert_destinations` also returns `included_severities` and
+  `message_format`.
+
 ## [0.28.5] - 2026-12-04
 
 > Requires the api release that serves your own rules only (KAMIAD-284).
@@ -1682,7 +1697,8 @@ Initial public release. The first version that ships to npm under
   need them.
 - Invoice PDF fetcher — same reason.
 
-[Unreleased]: https://github.com/kaminari-ad/mcp/compare/v0.28.5...HEAD
+[Unreleased]: https://github.com/kaminari-ad/mcp/compare/v0.29.0...HEAD
+[0.29.0]: https://github.com/kaminari-ad/mcp/compare/v0.28.5...v0.29.0
 [0.28.5]: https://github.com/kaminari-ad/mcp/compare/v0.28.0...v0.28.5
 [0.28.0]: https://github.com/kaminari-ad/mcp/compare/v0.27.2...v0.28.0
 [0.15.0]: https://github.com/kaminari-ad/mcp/compare/v0.14.1...v0.15.0
