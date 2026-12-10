@@ -36,6 +36,10 @@ variables:
   ENVIRONMENT_STAGE: "kaminariaddev1"
   ENVIRONMENT_PROD: "kaminariadprod1"
   ARRANGER_SERVICES: "kaminariad-mcp"
+  # The template is project-agnostic; these point its jobs at the arranger
+  # repo and the CodeBuild project to invoke.
+  ARRANGER_PROJECT_ID: "278"
+  CODEBUILD_PROJECT: universal_deploy_organization1
   DOCKER_TLS_CERTDIR: ""
   NPM_CONFIG_FUND: "false"
   NPM_CONFIG_UPDATE_NOTIFIER: "false"
