@@ -31,10 +31,9 @@ workflow:
     - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS == ""
 
 variables:
-  # KAMIAD-315: explicit deploy targets. ENVIRONMENT_STAGE feeds the Deploy
-  # job, ENVIRONMENT_PROD the Deploy prod job; a Play can still override one run.
+  # KAMIAD-315: explicit deploy target. ENVIRONMENT_STAGE feeds the Deploy
+  # to stage job; a Play can still override one run.
   ENVIRONMENT_STAGE: "kaminariaddev1"
-  ENVIRONMENT_PROD: "kaminariadprod1"
   ARRANGER_SERVICES: "kaminariad-mcp"
   # The template is project-agnostic; these point its jobs at the arranger
   # repo and the CodeBuild project to invoke.
