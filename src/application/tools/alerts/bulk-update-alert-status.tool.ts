@@ -86,7 +86,7 @@ const BulkUpdateAlertStatusInputShape = {
     .enum(["delivered", "has_failures", "not_sent"])
     .optional()
     .describe(
-      "Only with `all_matching`: restrict by notification outcome — `delivered` (all arrived, none failed), `has_failures` (at least one failed), `not_sent` (no attempt ever made)."
+      "Only with `all_matching`: restrict by notification outcome — `delivered` (at least one Delivered row, no Failed row, Retrying allowed), `has_failures` (at least one Failed row), `not_sent` (no outbox row at all)."
     ),
   filter_scan_id: z
     .guid()

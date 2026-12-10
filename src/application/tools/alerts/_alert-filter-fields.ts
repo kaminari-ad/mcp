@@ -46,7 +46,7 @@ export const alertFilterFields = {
     .enum(["delivered", "has_failures", "not_sent"])
     .optional()
     .describe(
-      "Filter by notification outcome: `delivered` = every attempt arrived and none failed; `has_failures` = at least one attempt failed; `not_sent` = no notification was ever attempted (e.g. a silenced campaign)."
+      "Filter by notification outcome: `delivered` = at least one Delivered row and no Failed row (Retrying rows allowed); `has_failures` = at least one Failed row; `not_sent` = no outbox row at all (a silenced campaign, no matching destinations, or an alert from before the delivery log shipped)."
     ),
   scan_id: z.guid().optional().describe("Filter to the alerts one scan raised."),
 } as const;

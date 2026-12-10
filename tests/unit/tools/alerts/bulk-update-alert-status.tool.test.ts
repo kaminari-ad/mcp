@@ -37,6 +37,8 @@ describe("bulkUpdateAlertStatusTool", () => {
         filter_tag_slugs: ["malware"],
         filter_date_from: "2026-08-01",
         filter_timezone: "Europe/Berlin",
+        filter_delivery: "has_failures",
+        filter_scan_id: "00000000-0000-0000-0000-000000000111",
       },
       makeToolContext({ api })
     );
@@ -50,6 +52,8 @@ describe("bulkUpdateAlertStatusTool", () => {
       filter_tag_slugs: ["malware"],
       filter_date_from: "2026-08-01",
       filter_timezone: "Europe/Berlin",
+      filter_delivery: "has_failures",
+      filter_scan_id: "00000000-0000-0000-0000-000000000111",
     });
   });
   it("forwards the remaining collection filters", async () => {
@@ -106,6 +110,22 @@ describe("bulkUpdateAlertStatusTool", () => {
     const error = r._unsafeUnwrapErr();
     expect(error.kind).toBe("invalid-input");
     expect(error.message).toContain("filter_status");
+    expect(api.state.calls).toHaveLength(0);
+  });
+  it("rejects the delivery/scan filters alongside an explicit id list too (KAMIAD-191, inv14)", async () => {
+    const api = createFakeApiGateway();
+    const r = await bulkUpdateAlertStatusTool.handler(
+      {
+        status: "resolved",
+        ids: [A1],
+        filter_delivery: "not_sent",
+        filter_scan_id: "00000000-0000-0000-0000-000000000111",
+      },
+      makeToolContext({ api })
+    );
+    expect(r.isErr()).toBe(true);
+    expect(r._unsafeUnwrapErr().message).toContain("filter_delivery");
+    expect(r._unsafeUnwrapErr().message).toContain("filter_scan_id");
     expect(api.state.calls).toHaveLength(0);
   });
   it("names every offending filter, not just the first", async () => {

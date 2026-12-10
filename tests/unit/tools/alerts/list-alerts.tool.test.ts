@@ -82,6 +82,24 @@ describe("listAlertsTool", () => {
     });
   });
 
+  it("forwards the delivery and scan filters, rejects an unknown delivery (KAMIAD-191, inv14)", async () => {
+    const api = createFakeApiGateway();
+    await listAlertsTool.handler(
+      {
+        delivery: "not_sent",
+        scan_id: "00000000-0000-0000-0000-000000000111",
+        page: 1,
+        limit: 50,
+      },
+      makeToolContext({ api })
+    );
+    const call = api.state.calls[0];
+    if (call?.method !== "listAlerts") throw new Error("wrong");
+    expect(call.filters.delivery).toBe("not_sent");
+    expect(call.filters.scan_id).toBe("00000000-0000-0000-0000-000000000111");
+    expect(() => listAlertsTool.inputSchema.parse({ delivery: "bounced" })).toThrow();
+  });
+
   it("rejects a malformed date bound", () => {
     expect(() => listAlertsTool.inputSchema.parse({ date_from: "01/08/2026" })).toThrow();
   });

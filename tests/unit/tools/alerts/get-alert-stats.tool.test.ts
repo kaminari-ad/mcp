@@ -4,6 +4,7 @@ import { getAlertStatsTool } from "../../../../src/application/tools/alerts/get-
 import { createFakeApiGateway, err, makeApiError, ok } from "../../../fakes/fake-api-gateway.js";
 import { makeToolContext } from "../../../fakes/make-tool-context.js";
 
+const SCAN_ID = "00000000-0000-0000-0000-000000000111";
 const CID = "00000000-0000-0000-0000-000000000ccc";
 
 describe("getAlertStatsTool", () => {
@@ -54,6 +55,8 @@ describe("getAlertStatsTool", () => {
         date_from: "2026-08-01",
         date_to: "2026-08-31",
         timezone: "Europe/Berlin",
+        delivery: "has_failures",
+        scan_id: SCAN_ID,
       },
       makeToolContext({ api })
     );
@@ -67,8 +70,13 @@ describe("getAlertStatsTool", () => {
         date_from: "2026-08-01",
         date_to: "2026-08-31",
         timezone: "Europe/Berlin",
+        delivery: "has_failures",
+        scan_id: SCAN_ID,
       },
     });
+  });
+  it("rejects an unknown delivery value instead of forwarding it", () => {
+    expect(() => getAlertStatsTool.inputSchema.parse({ delivery: "bounced" })).toThrow();
   });
   it("omits absent filters instead of sending undefined", async () => {
     const api = createFakeApiGateway();

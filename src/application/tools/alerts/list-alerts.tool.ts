@@ -29,7 +29,7 @@ export type ListAlertsOutput = PaginatedResponse<AlertResponse>;
 export const listAlertsTool: Tool<ListAlertsInputShape, ListAlertsOutput> = {
   name: "list_alerts",
   description:
-    "List violation alerts (one per scan + violating rule combo) with offer URL, country, status, scan back-reference, and the kind-aware fields `rule_type` (tag / iab_v3 / brand / ai_category / custom_taxonomy) + `matched_value` (the canonical text the scan matched against). Filter by campaign, status, policy set, tag, country and creation-date range; `policy_set_id`, `tag` and `country_code` take comma-separated values and match any of them. Pass the same filters to `get_alert_stats` to get counts that agree with this list.",
+    "List violation alerts (one per scan + violating rule combo) with offer URL, country, status, scan back-reference, the kind-aware fields `rule_type` (tag / iab_v3 / brand / ai_category / custom_taxonomy) + `matched_value` (the canonical text the scan matched against), and the KAMIAD-191 delivery summary `delivery` (delivered / failed / retrying counters plus the not-sent reason) and `last_status_change`. Filter by campaign, status, policy set, tag, country, creation-date range, notification outcome (`delivery`) and the originating scan (`scan_id`); `policy_set_id`, `tag` and `country_code` take comma-separated values and match any of them. Pass the same filters to `get_alert_stats` to get counts that agree with this list; drill into one alert with `get_alert_logs`.",
   annotations: {
     title: "List Alerts",
     readOnlyHint: true,
