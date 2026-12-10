@@ -8,6 +8,7 @@
  */
 
 import type {
+  AlertLogsResponse,
   AlertNotificationDestinationResponse,
   AlertResponse,
   AlertStatsFilters,
@@ -296,6 +297,7 @@ type Call =
     }
   | { readonly method: "bulkUpdateAlertStatus"; readonly body: BulkUpdateAlertStatusRequest }
   | { readonly method: "getAlertStats"; readonly filters: AlertStatsFilters }
+  | { readonly method: "getAlertLogs"; readonly alertId: string }
   | { readonly method: "listWebhooks" }
   | { readonly method: "getWebhook"; readonly id: string }
   | { readonly method: "createWebhook"; readonly body: CreateWebhookRequest }
@@ -451,6 +453,7 @@ export interface FakeApiGatewayState {
     updateAlertStatus?: Result<null, ApiError>;
     bulkUpdateAlertStatus?: Result<BulkUpdateAlertStatusResponse, ApiError>;
     getAlertStats?: Result<AlertStatsResponse, ApiError>;
+    getAlertLogs?: Result<AlertLogsResponse, ApiError>;
     listWebhooks?: Result<readonly WebhookResponse[], ApiError>;
     getWebhook?: Result<WebhookResponse, ApiError>;
     createWebhook?: Result<WebhookCreatedResponse, ApiError>;
@@ -1496,6 +1499,18 @@ export function createFakeApiGateway(): ApiGateway & { readonly state: FakeApiGa
       return (
         state.responses.bulkUpdateAlertStatus ??
         ok<BulkUpdateAlertStatusResponse, ApiError>({ updated: 0, skipped: 0 })
+      );
+    },
+    async getAlertLogs(alertId: string) {
+      push({ method: "getAlertLogs", alertId });
+      await Promise.resolve();
+      return (
+        state.responses.getAlertLogs ??
+        ok<AlertLogsResponse, ApiError>({
+          deliveries: [],
+          not_sent_events: [],
+          status_history: [],
+        })
       );
     },
     async getAlertStats(filters) {

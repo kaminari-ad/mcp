@@ -36,6 +36,7 @@ import { setAlertDestinationStatusButtonsTool } from "./tools/alert-notification
 import { setAlertDestinationVersionTool } from "./tools/alert-notifications/set-alert-destination-version.tool.js";
 import { setCampaignAlertOverridesTool } from "./tools/alert-notifications/set-campaign-alert-overrides.tool.js";
 import { bulkUpdateAlertStatusTool } from "./tools/alerts/bulk-update-alert-status.tool.js";
+import { getAlertLogsTool } from "./tools/alerts/get-alert-logs.tool.js";
 import { getAlertStatsTool } from "./tools/alerts/get-alert-stats.tool.js";
 import { listAlertsTool } from "./tools/alerts/list-alerts.tool.js";
 import { updateAlertStatusTool } from "./tools/alerts/update-alert-status.tool.js";
@@ -235,6 +236,7 @@ export function registerAllTools(register: RegisterTool): void {
   register(updateAlertStatusTool);
   register(bulkUpdateAlertStatusTool);
   register(getAlertStatsTool);
+  register(getAlertLogsTool);
   // webhooks
   register(listWebhooksTool);
   register(getWebhookTool);

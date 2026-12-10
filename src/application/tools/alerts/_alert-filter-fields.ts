@@ -42,6 +42,13 @@ export const alertFilterFields = {
     .describe(
       "IANA timezone (e.g. 'Europe/Berlin') the date bounds are read in. Defaults to UTC. Omitting both dates spans all time."
     ),
+  delivery: z
+    .enum(["delivered", "has_failures", "not_sent"])
+    .optional()
+    .describe(
+      "Filter by notification outcome: `delivered` = every attempt arrived and none failed; `has_failures` = at least one attempt failed; `not_sent` = no notification was ever attempted (e.g. a silenced campaign)."
+    ),
+  scan_id: z.guid().optional().describe("Filter to the alerts one scan raised."),
 } as const;
 
 export type AlertFilterFields = typeof alertFilterFields;
@@ -58,6 +65,8 @@ export interface AlertFilterInput {
   readonly date_from?: string | undefined;
   readonly date_to?: string | undefined;
   readonly timezone?: string | undefined;
+  readonly delivery?: "delivered" | "has_failures" | "not_sent" | undefined;
+  readonly scan_id?: string | undefined;
 }
 
 /**
@@ -65,7 +74,10 @@ export interface AlertFilterInput {
  * is a missing key, never an explicit `undefined`, which is what the
  * gateway's filter types require.
  */
-export type AlertFilterQuery = { readonly [K in keyof AlertFilterInput]?: string };
+export type AlertFilterQuery = Omit<
+  { readonly [K in keyof AlertFilterInput]?: string },
+  "delivery"
+> & { readonly delivery?: Exclude<AlertFilterInput["delivery"], undefined> };
 
 /**
  * Project only the defined filter fields onto a query object.
@@ -82,5 +94,7 @@ export function toAlertFilterQuery(input: AlertFilterInput): AlertFilterQuery {
     ...(input.date_from !== undefined ? { date_from: input.date_from } : {}),
     ...(input.date_to !== undefined ? { date_to: input.date_to } : {}),
     ...(input.timezone !== undefined ? { timezone: input.timezone } : {}),
+    ...(input.delivery !== undefined ? { delivery: input.delivery } : {}),
+    ...(input.scan_id !== undefined ? { scan_id: input.scan_id } : {}),
   };
 }

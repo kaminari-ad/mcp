@@ -1002,8 +1002,29 @@ const DetachCampaignsRequest = z
   .partial()
   .passthrough();
 const SetDefaultPolicySetRequest = z.object({ is_default: z.boolean() }).passthrough();
+const DeliveryFilter = z.enum(["delivered", "has_failures", "not_sent"]);
+const delivery = z.union([DeliveryFilter, z.null()]).optional();
 const AlertStatus = z.enum(["open", "escalated", "resolved", "dismissed"]);
 const status__2 = z.union([AlertStatus, z.null()]).optional();
+const AlertDeliverySummaryResponse = z
+  .object({
+    delivered: z.number().int(),
+    failed: z.number().int(),
+    retrying: z.number().int(),
+    not_sent_reason: z.union([z.string(), z.null()]),
+  })
+  .passthrough();
+const AlertLastStatusChangeResponse = z
+  .object({
+    at: z.string().datetime({ offset: true }),
+    status: z.string(),
+    previous_status: z.string(),
+    source: z.enum(["cabinet", "api", "slack", "telegram"]),
+    actor_email: z.union([z.string(), z.null()]),
+    source_actor: z.union([z.string(), z.null()]),
+    destination_label: z.union([z.string(), z.null()]),
+  })
+  .passthrough();
 const AlertResponse = z
   .object({
     id: z.guid(),
@@ -1024,6 +1045,8 @@ const AlertResponse = z
     policy_set_name: z.union([z.string(), z.null()]).optional(),
     rule_type: z.string().optional().default("tag"),
     matched_value: z.union([z.string(), z.null()]).optional(),
+    delivery: AlertDeliverySummaryResponse,
+    last_status_change: z.union([AlertLastStatusChangeResponse, z.null()]),
   })
   .passthrough();
 const PaginatedResponse_AlertResponse_ = z
@@ -1043,6 +1066,8 @@ const BulkUpdateAlertStatusRequest = z
     all_matching: z.boolean().optional().default(false),
     filter_status: z.union([AlertStatus, z.null()]).optional(),
     filter_campaign_id: z.union([z.string(), z.null()]).optional(),
+    filter_scan_id: z.union([z.string(), z.null()]).optional(),
+    filter_delivery: z.union([DeliveryFilter, z.null()]).optional(),
     filter_policy_set_ids: z.union([z.array(z.guid()), z.null()]).optional(),
     filter_tag_slugs: z.union([z.array(z.string()), z.null()]).optional(),
     filter_country_codes: z.union([z.array(z.string()), z.null()]).optional(),
@@ -1053,6 +1078,48 @@ const BulkUpdateAlertStatusRequest = z
   .passthrough();
 const BulkUpdateAlertStatusResponse = z
   .object({ updated: z.number().int(), skipped: z.number().int() })
+  .passthrough();
+const AlertDeliveryLogEntryResponse = z
+  .object({
+    event_type: z.string(),
+    alert_status: z.string(),
+    occurred_at: z.string().datetime({ offset: true }),
+    channel: z.union([z.string(), z.null()]),
+    destination_name: z.union([z.string(), z.null()]),
+    destination_target: z.union([z.string(), z.null()]),
+    destination_deleted: z.boolean(),
+    status: z.enum(["delivered", "retrying", "failed"]),
+    attempts: z.number().int(),
+    failure_reason: z.union([z.string(), z.null()]),
+    finished_at: z.union([z.string(), z.null()]),
+  })
+  .passthrough();
+const AlertNotSentEventResponse = z
+  .object({
+    event_type: z.string(),
+    alert_status: z.string(),
+    occurred_at: z.string().datetime({ offset: true }),
+    reason: z.string(),
+  })
+  .passthrough();
+const AlertStatusHistoryEntryResponse = z
+  .object({
+    at: z.string().datetime({ offset: true }),
+    status: z.string(),
+    previous_status: z.union([z.string(), z.null()]),
+    source: z.union([z.enum(["cabinet", "api", "slack", "telegram"]), z.null()]),
+    actor_email: z.union([z.string(), z.null()]),
+    source_actor: z.union([z.string(), z.null()]),
+    destination_label: z.union([z.string(), z.null()]),
+    policy_set_name: z.union([z.string(), z.null()]),
+  })
+  .passthrough();
+const AlertLogsResponse = z
+  .object({
+    deliveries: z.array(AlertDeliveryLogEntryResponse),
+    not_sent_events: z.array(AlertNotSentEventResponse),
+    status_history: z.array(AlertStatusHistoryEntryResponse),
+  })
   .passthrough();
 const AlertStatsResponse = z
   .object({
@@ -1331,6 +1398,9 @@ const InvoiceResponse = z
     vat_rate: z.string(),
     vat_reason: z.string(),
     currency: z.string(),
+    fx_rate: z.string(),
+    fx_rate_date: z.union([z.string(), z.null()]),
+    credit_usd_micros: z.number().int(),
     period_start: z.union([z.string(), z.null()]),
     period_end: z.union([z.string(), z.null()]),
     issued_at: z.union([z.string(), z.null()]),
@@ -1530,13 +1600,21 @@ export const schemas = {
   AttachCampaignsRequest,
   DetachCampaignsRequest,
   SetDefaultPolicySetRequest,
+  DeliveryFilter,
+  delivery,
   AlertStatus,
   status__2,
+  AlertDeliverySummaryResponse,
+  AlertLastStatusChangeResponse,
   AlertResponse,
   PaginatedResponse_AlertResponse_,
   UpdateAlertStatusRequest,
   BulkUpdateAlertStatusRequest,
   BulkUpdateAlertStatusResponse,
+  AlertDeliveryLogEntryResponse,
+  AlertNotSentEventResponse,
+  AlertStatusHistoryEntryResponse,
+  AlertLogsResponse,
   AlertStatsResponse,
   BlockReason,
   BillingSummaryResponse,

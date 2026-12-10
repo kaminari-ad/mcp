@@ -23,6 +23,8 @@ const FILTER_FIELDS = [
   "filter_date_from",
   "filter_date_to",
   "filter_timezone",
+  "filter_delivery",
+  "filter_scan_id",
 ] as const;
 
 const BulkUpdateAlertStatusInputShape = {
@@ -80,6 +82,16 @@ const BulkUpdateAlertStatusInputShape = {
     .describe(
       "IANA timezone for the filter date bounds. REQUIRED by the API whenever either date is set."
     ),
+  filter_delivery: z
+    .enum(["delivered", "has_failures", "not_sent"])
+    .optional()
+    .describe(
+      "Only with `all_matching`: restrict by notification outcome — `delivered` (all arrived, none failed), `has_failures` (at least one failed), `not_sent` (no attempt ever made)."
+    ),
+  filter_scan_id: z
+    .guid()
+    .optional()
+    .describe("Only with `all_matching`: restrict to one scan's alerts."),
 } as const;
 type BulkUpdateAlertStatusInputShape = typeof BulkUpdateAlertStatusInputShape;
 
@@ -150,6 +162,8 @@ export const bulkUpdateAlertStatusTool: Tool<
       ...(input.filter_date_from !== undefined ? { filter_date_from: input.filter_date_from } : {}),
       ...(input.filter_date_to !== undefined ? { filter_date_to: input.filter_date_to } : {}),
       ...(input.filter_timezone !== undefined ? { filter_timezone: input.filter_timezone } : {}),
+      ...(input.filter_delivery !== undefined ? { filter_delivery: input.filter_delivery } : {}),
+      ...(input.filter_scan_id !== undefined ? { filter_scan_id: input.filter_scan_id } : {}),
     });
     if (result.isErr()) return err(mapApiError(result.error));
     return ok(result.value);

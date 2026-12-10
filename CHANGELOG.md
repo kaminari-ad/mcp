@@ -5,7 +5,15 @@ All notable changes to `@kaminari-ad/mcp` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+
 ## [Unreleased]
+
+### Added
+
+- `get_alert_logs` tool — one alert's delivery log (per-attempt status, destination snapshot, failure reason), not-sent events and status history.
+- `delivery` and `scan_id` filters on `list_alerts` and `get_alert_stats`; `filter_delivery` / `filter_scan_id` on `bulk_update_alert_status` `all_matching`.
+- `delivery` summary and `last_status_change` on `list_alerts` items.
+
 
 ## [0.29.0] - 2026-12-04
 
