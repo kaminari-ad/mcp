@@ -20,7 +20,7 @@ export type GetAlertLogsOutput = AlertLogsResponse;
 export const getAlertLogsTool: Tool<GetAlertLogsInputShape, GetAlertLogsOutput> = {
   name: "get_alert_logs",
   description:
-    "Fetch one alert's full delivery story: every notification attempt (`deliveries`) with its read-time status (delivered / retrying / failed), destination snapshot, attempt count and failure reason; `not_sent_events` for fanouts that produced no attempts (e.g. a silenced campaign); and `status_history` with who changed the status and from where (cabinet, API, Slack, Telegram). Delivery counters per alert also come on `list_alerts` items as `delivery`.",
+    "Fetch one alert's full delivery story: every notification attempt (`deliveries`) with its read-time status (delivered / retrying / failed), destination snapshot (name and address are blank unless the caller holds the alert-notifications view permission), attempt count and failure reason; `not_sent_events` for fanouts that produced no attempts (e.g. a silenced campaign); and `status_history` with who changed the status and from where (cabinet, API, Slack, Telegram). Delivery counters per alert also come on `list_alerts` items as `delivery`.",
   annotations: {
     title: "Get Alert Logs",
     readOnlyHint: true,
