@@ -6,6 +6,7 @@
 import { z } from "zod";
 
 import type { BulkUpdateAlertStatusResponse } from "../../../domain/ports/api-gateway.js";
+import { schemas } from "../../../shared/api/zod-schemas.js";
 import { err, ok, type Result } from "../../../shared/result.js";
 import { mapApiError } from "../../services/api-error-mapper.js";
 import type { Tool } from "../_shared/tool.js";
@@ -82,12 +83,9 @@ const BulkUpdateAlertStatusInputShape = {
     .describe(
       "IANA timezone for the filter date bounds. REQUIRED by the API whenever either date is set."
     ),
-  filter_delivery: z
-    .enum(["delivered", "has_failures", "not_sent"])
-    .optional()
-    .describe(
-      "Only with `all_matching`: restrict by notification outcome — `delivered` (at least one Delivered row, no Failed row, Retrying allowed), `has_failures` (at least one Failed row), `not_sent` (no outbox row at all)."
-    ),
+  filter_delivery: schemas.DeliveryFilter.optional().describe(
+    "Only with `all_matching`: restrict by notification outcome — `delivered` (at least one Delivered row, no Failed row, Retrying allowed), `has_failures` (at least one Failed row), `not_sent` (no outbox row at all)."
+  ),
   filter_scan_id: z
     .guid()
     .optional()

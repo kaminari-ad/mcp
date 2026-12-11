@@ -188,6 +188,16 @@ describe("parseAlert / parseAlertPage", () => {
   it("rejects a logs body missing the arrays (KAMIAD-191)", () => {
     expect(parseAlertLogs({ deliveries: [] }).isErr()).toBe(true);
   });
+  it("strips unknown top-level keys from the logs body (inv14 projection)", () => {
+    const parsed = parseAlertLogs({
+      deliveries: [],
+      not_sent_events: [],
+      status_history: [],
+      future_field: true,
+    });
+    if (parsed.isErr()) throw new Error("expected ok");
+    expect(Object.keys(parsed.value)).toEqual(["deliveries", "not_sent_events", "status_history"]);
+  });
   it("Ok empty page", () => {
     expect(parseAlertPage({ items: [], total: 0, page: 1, limit: 50 }).isOk()).toBe(true);
   });

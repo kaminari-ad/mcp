@@ -42,7 +42,11 @@ export const parseAlertPage = (raw: unknown): Result<PaginatedResponse<AlertResp
     ApiError
   >;
 
-const AlertLogsSchema = schemas.AlertLogsResponse.strip();
+const AlertLogsSchema = schemas.AlertLogsResponse.pick({
+  deliveries: true,
+  not_sent_events: true,
+  status_history: true,
+}).strip();
 
 export const parseAlertLogs = (raw: unknown): Result<AlertLogsResponse, ApiError> =>
   parseWithSchema(AlertLogsSchema, raw, "alert logs");

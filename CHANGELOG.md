@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+> Requires the api release with KAMIAD-191 (`delivery`, `last_status_change`
+> and `GET /api/v1/alerts/{id}/logs` are mandatory fields of every list item —
+> older api versions will fail `list_alerts`).
+
 ### Added
 
 - `get_alert_logs` tool — one alert's delivery log (per-attempt status, destination snapshot, failure reason), not-sent events and status history.

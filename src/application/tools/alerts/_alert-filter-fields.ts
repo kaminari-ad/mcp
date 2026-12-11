@@ -11,6 +11,8 @@
 
 import { z } from "zod";
 
+import { schemas } from "../../../shared/api/zod-schemas.js";
+
 /** Filters shared by the alert list and the stats endpoint. */
 export const alertFilterFields = {
   campaign_id: z.guid().optional().describe("Filter to one campaign's alerts."),
@@ -42,12 +44,9 @@ export const alertFilterFields = {
     .describe(
       "IANA timezone (e.g. 'Europe/Berlin') the date bounds are read in. Defaults to UTC. Omitting both dates spans all time."
     ),
-  delivery: z
-    .enum(["delivered", "has_failures", "not_sent"])
-    .optional()
-    .describe(
-      "Filter by notification outcome: `delivered` = at least one Delivered row and no Failed row (Retrying rows allowed); `has_failures` = at least one Failed row; `not_sent` = no outbox row at all (a silenced campaign, no matching destinations, or an alert from before the delivery log shipped)."
-    ),
+  delivery: schemas.DeliveryFilter.optional().describe(
+    "Filter by notification outcome: `delivered` = at least one Delivered row and no Failed row (Retrying rows allowed); `has_failures` = at least one Failed row; `not_sent` = no outbox row at all (a silenced campaign, no matching destinations, or an alert from before the delivery log shipped)."
+  ),
   scan_id: z.guid().optional().describe("Filter to the alerts one scan raised."),
 } as const;
 
