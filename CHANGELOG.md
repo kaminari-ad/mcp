@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `get_alert_logs` tool — one alert's delivery log (per-attempt status, destination snapshot, failure reason), not-sent events and status history. Without the api caller's alert-notifications view permission these fields come back `null`: `destination_name`, `destination_target`, `destination_label` on deliveries, `destination_label` on `status_history`/`last_status_change`, and `failure_reason` is reduced to its catalogue code (free-form provider text is blanked).
+- `get_alert_logs` tool — one alert's delivery log (per-attempt status, destination snapshot, failure reason), not-sent events and status history. Without the api caller's alert-notifications view permission: `deliveries[].destination_name` / `destination_target` and `status_history[].destination_label` (plus `last_status_change.destination_label` on `list_alerts`) come back `null`; `failure_reason` is reduced to its catalogue code (free-form provider text is blanked).
 - `delivery` and `scan_id` filters on `list_alerts` and `get_alert_stats`; `filter_delivery` / `filter_scan_id` on `bulk_update_alert_status` `all_matching`.
 - `delivery` summary and `last_status_change` on `list_alerts` items.
 
