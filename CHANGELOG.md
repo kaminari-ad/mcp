@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+
+## [0.30.0] - 2026-12-16
+
 > Requires the api release with KAMIAD-191 (`delivery`, `last_status_change`
 > and `GET /api/v1/alerts/{id}/logs` are mandatory fields of every list item —
 > older api versions will fail `list_alerts`).
@@ -1709,7 +1712,8 @@ Initial public release. The first version that ships to npm under
   need them.
 - Invoice PDF fetcher — same reason.
 
-[Unreleased]: https://github.com/kaminari-ad/mcp/compare/v0.29.0...HEAD
+[Unreleased]: https://github.com/kaminari-ad/mcp/compare/v0.30.0...HEAD
+[0.30.0]: https://github.com/kaminari-ad/mcp/compare/v0.29.0...v0.30.0
 [0.29.0]: https://github.com/kaminari-ad/mcp/compare/v0.28.5...v0.29.0
 [0.28.5]: https://github.com/kaminari-ad/mcp/compare/v0.28.0...v0.28.5
 [0.28.0]: https://github.com/kaminari-ad/mcp/compare/v0.27.2...v0.28.0
