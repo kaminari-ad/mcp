@@ -917,6 +917,8 @@ export type AlertResponse = Pick<
   | "offer_url"
   | "created_at"
   | "updated_at"
+  | "delivery"
+  | "last_status_change"
 >;
 
 export type AlertStatsResponse = Pick<
@@ -925,6 +927,26 @@ export type AlertStatsResponse = Pick<
 >;
 
 export type UpdateAlertStatusRequest = Pick<S["UpdateAlertStatusRequest"], "status">;
+
+/** `GET /api/v1/alerts/{alert_id}/logs` (KAMIAD-191). */
+export type AlertLogsResponse = Pick<
+  S["AlertLogsResponse"],
+  "deliveries" | "not_sent_events" | "status_history"
+>;
+export type AlertDeliveryLogEntry = Pick<
+  S["AlertDeliveryLogEntryResponse"],
+  | "event_type"
+  | "alert_status"
+  | "occurred_at"
+  | "channel"
+  | "destination_name"
+  | "destination_target"
+  | "destination_deleted"
+  | "status"
+  | "attempts"
+  | "failure_reason"
+  | "finished_at"
+>;
 
 export type BulkUpdateAlertStatusRequest = Pick<
   S["BulkUpdateAlertStatusRequest"],
@@ -939,6 +961,8 @@ export type BulkUpdateAlertStatusRequest = Pick<
   | "filter_date_from"
   | "filter_date_to"
   | "filter_timezone"
+  | "filter_delivery"
+  | "filter_scan_id"
 >;
 
 export type BulkUpdateAlertStatusResponse = Pick<
@@ -1266,6 +1290,8 @@ export interface ListAlertsFilters {
   readonly date_from?: string;
   readonly date_to?: string;
   readonly timezone?: string;
+  readonly delivery?: S["DeliveryFilter"];
+  readonly scan_id?: string;
   readonly page: number;
   readonly limit: number;
 }
@@ -1697,6 +1723,7 @@ export interface ApiGateway {
     body: BulkUpdateAlertStatusRequest
   ): Promise<Result<BulkUpdateAlertStatusResponse, ApiError>>;
   getAlertStats(filters: AlertStatsFilters): Promise<Result<AlertStatsResponse, ApiError>>;
+  getAlertLogs(alertId: string): Promise<Result<AlertLogsResponse, ApiError>>;
 
   // Webhooks
   listWebhooks(): Promise<Result<readonly WebhookResponse[], ApiError>>;

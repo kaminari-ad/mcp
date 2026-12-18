@@ -799,6 +799,8 @@ describe("HttpApiGateway", () => {
         offer_url: "https://o",
         created_at: "2026-01-01T00:00:00Z",
         updated_at: "2026-01-01T00:00:00Z",
+        delivery: { delivered: 1, failed: 0, retrying: 0, not_sent_reason: null },
+        last_status_change: null,
       };
       const WH = {
         id: "00000000-0000-0000-0000-000000000eee",
@@ -1149,6 +1151,9 @@ describe("HttpApiGateway", () => {
       a.get(ORIGIN)
         .intercept({ path: "/api/v1/alerts/stats", method: "GET" })
         .reply(200, { open: 0, escalated: 0, resolved: 0, dismissed: 0 });
+      a.get(ORIGIN)
+        .intercept({ path: `/api/v1/alerts/${AID}/logs`, method: "GET" })
+        .reply(200, { deliveries: [], not_sent_events: [], status_history: [] });
       // ── campaign lifecycle ─────────────────────────────────
       a.get(ORIGIN)
         .intercept({ path: `/api/v1/campaigns/${CID}/run`, method: "POST" })
@@ -1452,6 +1457,7 @@ describe("HttpApiGateway", () => {
         (await gw.bulkUpdateAlertStatus({ status: "resolved", all_matching: true })).isOk()
       ).toBe(true);
       expect((await gw.getAlertStats({})).isOk()).toBe(true);
+      expect((await gw.getAlertLogs(AID)).isOk()).toBe(true);
       expect((await gw.runCampaign(CID)).isOk()).toBe(true);
       expect((await gw.cancelCampaign(CID)).isOk()).toBe(true);
       expect((await gw.unarchiveCampaign(CID)).isOk()).toBe(true);

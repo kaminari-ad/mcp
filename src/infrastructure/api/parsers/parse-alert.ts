@@ -3,6 +3,7 @@
  */
 
 import type {
+  AlertLogsResponse,
   AlertResponse,
   ApiError,
   PaginatedResponse,
@@ -28,6 +29,8 @@ const AlertSchema = schemas.AlertResponse.pick({
   offer_url: true,
   created_at: true,
   updated_at: true,
+  delivery: true,
+  last_status_change: true,
 }).strip();
 
 export const parseAlert = (raw: unknown): Result<AlertResponse, ApiError> =>
@@ -38,3 +41,12 @@ export const parseAlertPage = (raw: unknown): Result<PaginatedResponse<AlertResp
     PaginatedResponse<AlertResponse>,
     ApiError
   >;
+
+const AlertLogsSchema = schemas.AlertLogsResponse.pick({
+  deliveries: true,
+  not_sent_events: true,
+  status_history: true,
+}).strip();
+
+export const parseAlertLogs = (raw: unknown): Result<AlertLogsResponse, ApiError> =>
+  parseWithSchema(AlertLogsSchema, raw, "alert logs");

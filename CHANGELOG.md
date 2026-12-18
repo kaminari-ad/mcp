@@ -5,7 +5,22 @@ All notable changes to `@kaminari-ad/mcp` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+
 ## [Unreleased]
+
+
+## [0.30.0] - 2026-12-16
+
+> Requires the api release with KAMIAD-191 (`delivery`, `last_status_change`
+> and `GET /api/v1/alerts/{id}/logs` are mandatory fields of every list item —
+> older api versions will fail `list_alerts`).
+
+### Added
+
+- `get_alert_logs` tool — one alert's delivery log (per-attempt status, destination snapshot, failure reason), not-sent events and status history. Without the api caller's alert-notifications view permission: `deliveries[].destination_name` / `destination_target` and `status_history[].destination_label` (plus `last_status_change.destination_label` on `list_alerts`) come back `null`; `failure_reason` is reduced to its catalogue code (free-form provider text is blanked).
+- `delivery` and `scan_id` filters on `list_alerts` and `get_alert_stats`; `filter_delivery` / `filter_scan_id` on `bulk_update_alert_status` `all_matching`.
+- `delivery` summary and `last_status_change` on `list_alerts` items.
+
 
 ## [0.29.0] - 2026-12-04
 
@@ -1697,7 +1712,8 @@ Initial public release. The first version that ships to npm under
   need them.
 - Invoice PDF fetcher — same reason.
 
-[Unreleased]: https://github.com/kaminari-ad/mcp/compare/v0.29.0...HEAD
+[Unreleased]: https://github.com/kaminari-ad/mcp/compare/v0.30.0...HEAD
+[0.30.0]: https://github.com/kaminari-ad/mcp/compare/v0.29.0...v0.30.0
 [0.29.0]: https://github.com/kaminari-ad/mcp/compare/v0.28.5...v0.29.0
 [0.28.5]: https://github.com/kaminari-ad/mcp/compare/v0.28.0...v0.28.5
 [0.28.0]: https://github.com/kaminari-ad/mcp/compare/v0.27.2...v0.28.0

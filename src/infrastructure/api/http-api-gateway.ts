@@ -31,6 +31,7 @@ import createClient from "openapi-fetch";
 import { type Dispatcher, fetch as undiciFetch } from "undici";
 
 import type {
+  AlertLogsResponse,
   AlertNotificationDestinationResponse,
   AlertResponse,
   AlertStatsFilters,
@@ -151,7 +152,7 @@ import {
 } from "../../shared/artifact-limits.js";
 import { err, ok, type Result } from "../../shared/result.js";
 import { toApiError } from "./error-mapping.js";
-import { parseAlertPage } from "./parsers/parse-alert.js";
+import { parseAlertLogs, parseAlertPage } from "./parsers/parse-alert.js";
 import { parseApiKeyList } from "./parsers/parse-api-key.js";
 import { parseBillingSummary } from "./parsers/parse-billing-summary.js";
 import { parseCampaign, parseCampaignPage } from "./parsers/parse-campaign.js";
@@ -1277,6 +1278,14 @@ export function createHttpApiGateway(config: HttpApiGatewayConfig): ApiGateway {
       filters: ListAlertsFilters
     ): Promise<Result<PaginatedResponse<AlertResponse>, ApiError>> {
       return call("GET", "/api/v1/alerts", { params: { query: filters } }, parseAlertPage);
+    },
+    async getAlertLogs(alertId: string): Promise<Result<AlertLogsResponse, ApiError>> {
+      return call(
+        "GET",
+        "/api/v1/alerts/{alert_id}/logs",
+        { params: { path: { alert_id: alertId } } },
+        parseAlertLogs
+      );
     },
     async updateAlertStatus(
       alertId: string,

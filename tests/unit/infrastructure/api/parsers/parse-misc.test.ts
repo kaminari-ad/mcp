@@ -13,6 +13,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   parseAlert,
+  parseAlertLogs,
   parseAlertPage,
 } from "../../../../../src/infrastructure/api/parsers/parse-alert.js";
 import { parseApiKeyList } from "../../../../../src/infrastructure/api/parsers/parse-api-key.js";
@@ -148,6 +149,8 @@ describe("parseAlert / parseAlertPage", () => {
     offer_url: "https://example.com/offer",
     created_at: TS,
     updated_at: TS,
+    delivery: { delivered: 1, failed: 0, retrying: 0, not_sent_reason: null },
+    last_status_change: null,
   };
   it("Ok valid", () => {
     expect(parseAlert(VALID).isOk()).toBe(true);
@@ -158,6 +161,42 @@ describe("parseAlert / parseAlertPage", () => {
   });
   it("Ok page envelope", () => {
     expect(parseAlertPage({ items: [VALID], total: 1, page: 1, limit: 50 }).isOk()).toBe(true);
+  });
+  it("Ok logs envelope (KAMIAD-191)", () => {
+    expect(
+      parseAlertLogs({
+        deliveries: [
+          {
+            event_type: "alert_created",
+            alert_status: "open",
+            occurred_at: TS,
+            channel: "slack",
+            destination_name: "Ops",
+            destination_target: "#ops",
+            destination_deleted: false,
+            status: "delivered",
+            attempts: 1,
+            failure_reason: null,
+            finished_at: TS,
+          },
+        ],
+        not_sent_events: [],
+        status_history: [],
+      }).isOk()
+    ).toBe(true);
+  });
+  it("rejects a logs body missing the arrays (KAMIAD-191)", () => {
+    expect(parseAlertLogs({ deliveries: [] }).isErr()).toBe(true);
+  });
+  it("strips unknown top-level keys from the logs body (inv14 projection)", () => {
+    const parsed = parseAlertLogs({
+      deliveries: [],
+      not_sent_events: [],
+      status_history: [],
+      future_field: true,
+    });
+    if (parsed.isErr()) throw new Error("expected ok");
+    expect(Object.keys(parsed.value)).toEqual(["deliveries", "not_sent_events", "status_history"]);
   });
   it("Ok empty page", () => {
     expect(parseAlertPage({ items: [], total: 0, page: 1, limit: 50 }).isOk()).toBe(true);

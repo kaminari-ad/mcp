@@ -1532,6 +1532,30 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/alerts/{alert_id}/logs": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Alert Logs
+     * @description Delivery log and status history of one alert.
+     *
+     *     Another organization's alert answers 404, exactly like a missing
+     *     one. ``source`` on history entries maps ``ui`` / ``bulk`` to
+     *     ``cabinet``; unknown event types pass through unchanged.
+     */
+    get: operations["get_alert_logs_api_v1_alerts__alert_id__logs_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/alerts/stats": {
     parameters: {
       query?: never;
@@ -2106,6 +2130,113 @@ export interface components {
       tier4?: string | null;
     };
     /**
+     * AlertDeliveryLogEntryResponse
+     * @description One delivery attempt row; ``status`` is the read-time rule result.
+     */
+    AlertDeliveryLogEntryResponse: {
+      /** Event Type */
+      event_type: string;
+      /** Alert Status */
+      alert_status: string;
+      /**
+       * Occurred At
+       * Format: date-time
+       */
+      occurred_at: string;
+      /** Channel */
+      channel: string | null;
+      /** Destination Name */
+      destination_name: string | null;
+      /** Destination Target */
+      destination_target: string | null;
+      /** Destination Deleted */
+      destination_deleted: boolean;
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "delivered" | "retrying" | "failed";
+      /** Attempts */
+      attempts: number;
+      /** Failure Reason */
+      failure_reason: string | null;
+      /** Finished At */
+      finished_at: string | null;
+    };
+    /**
+     * AlertDeliverySummaryResponse
+     * @description Delivery counters over an alert's outbox rows.
+     *
+     *     ``not_sent_reason`` is set only when the alert has zero outbox
+     *     rows; ``None`` means "no record" (an alert from before the
+     *     release, or a fanout not yet run).
+     */
+    AlertDeliverySummaryResponse: {
+      /** Delivered */
+      delivered: number;
+      /** Failed */
+      failed: number;
+      /** Retrying */
+      retrying: number;
+      /** Not Sent Reason */
+      not_sent_reason: string | null;
+    };
+    /**
+     * AlertLastStatusChangeResponse
+     * @description The alert's latest status change, mapped to public codes.
+     */
+    AlertLastStatusChangeResponse: {
+      /**
+       * At
+       * Format: date-time
+       */
+      at: string;
+      /** Status */
+      status: string;
+      /** Previous Status */
+      previous_status: string;
+      /**
+       * Source
+       * @enum {string}
+       */
+      source: "cabinet" | "api" | "slack" | "telegram";
+      /** Actor Email */
+      actor_email: string | null;
+      /** Source Actor */
+      source_actor: string | null;
+      /** Destination Label */
+      destination_label: string | null;
+    };
+    /**
+     * AlertLogsResponse
+     * @description The delivery log and status history of one alert.
+     */
+    AlertLogsResponse: {
+      /** Deliveries */
+      deliveries: components["schemas"]["AlertDeliveryLogEntryResponse"][];
+      /** Not Sent Events */
+      not_sent_events: components["schemas"]["AlertNotSentEventResponse"][];
+      /** Status History */
+      status_history: components["schemas"]["AlertStatusHistoryEntryResponse"][];
+    };
+    /**
+     * AlertNotSentEventResponse
+     * @description A fanout that produced no outbox rows, with its reason code.
+     */
+    AlertNotSentEventResponse: {
+      /** Event Type */
+      event_type: string;
+      /** Alert Status */
+      alert_status: string;
+      /**
+       * Occurred At
+       * Format: date-time
+       */
+      occurred_at: string;
+      /** Reason */
+      reason: string;
+    };
+    /**
      * AlertNotificationDestinationResponse
      * @description Public projection of one configured destination.
      */
@@ -2267,6 +2398,8 @@ export interface components {
       rule_type: string;
       /** Matched Value */
       matched_value?: string | null;
+      delivery: components["schemas"]["AlertDeliverySummaryResponse"];
+      last_status_change: components["schemas"]["AlertLastStatusChangeResponse"] | null;
     };
     /**
      * AlertSeverityType
@@ -2301,6 +2434,34 @@ export interface components {
      * @enum {string}
      */
     AlertStatus: "open" | "escalated" | "resolved" | "dismissed";
+    /**
+     * AlertStatusHistoryEntryResponse
+     * @description One status-history entry.
+     *
+     *     The creation entry has ``previous_status`` and ``source`` null and
+     *     carries the policy set name.
+     */
+    AlertStatusHistoryEntryResponse: {
+      /**
+       * At
+       * Format: date-time
+       */
+      at: string;
+      /** Status */
+      status: string;
+      /** Previous Status */
+      previous_status: string | null;
+      /** Source */
+      source: ("cabinet" | "api" | "slack" | "telegram") | null;
+      /** Actor Email */
+      actor_email: string | null;
+      /** Source Actor */
+      source_actor: string | null;
+      /** Destination Label */
+      destination_label: string | null;
+      /** Policy Set Name */
+      policy_set_name: string | null;
+    };
     /**
      * ApiKeyCreatedResponse
      * @description One-time response with the full API key visible.
@@ -2646,6 +2807,9 @@ export interface components {
       filter_status?: components["schemas"]["AlertStatus"] | null;
       /** Filter Campaign Id */
       filter_campaign_id?: string | null;
+      /** Filter Scan Id */
+      filter_scan_id?: string | null;
+      filter_delivery?: components["schemas"]["DeliveryFilter"] | null;
       /** Filter Policy Set Ids */
       filter_policy_set_ids?: string[] | null;
       /** Filter Tag Slugs */
@@ -3400,6 +3564,18 @@ export interface components {
       created_at: string;
     };
     /**
+     * DeliveryFilter
+     * @description Which delivery outcome an alert must have to pass the filter.
+     *
+     *     ``delivered`` — at least one Delivered row and no Failed row;
+     *     ``has_failures`` — at least one Failed row;
+     *     ``not_sent`` — zero outbox rows (covers alerts from before the
+     *     release and not-yet-fanned-out events, stated in the plan).
+     *     An alert with only Retrying rows appears under All only.
+     * @enum {string}
+     */
+    DeliveryFilter: "delivered" | "has_failures" | "not_sent";
+    /**
      * DetachCampaignsRequest
      * @description Request body for POST /policy-sets/{id}/campaigns/detach.
      *
@@ -3645,6 +3821,12 @@ export interface components {
       vat_reason: string;
       /** Currency */
       currency: string;
+      /** Fx Rate */
+      fx_rate: string;
+      /** Fx Rate Date */
+      fx_rate_date: string | null;
+      /** Credit Usd Micros */
+      credit_usd_micros: number;
       /** Period Start */
       period_start: string | null;
       /** Period End */
@@ -8507,6 +8689,8 @@ export interface operations {
     parameters: {
       query?: {
         campaign_id?: string | null;
+        scan_id?: string | null;
+        delivery?: components["schemas"]["DeliveryFilter"] | null;
         status?: components["schemas"]["AlertStatus"] | null;
         policy_set_id?: string | null;
         tag?: string | null;
@@ -8609,10 +8793,43 @@ export interface operations {
       };
     };
   };
+  get_alert_logs_api_v1_alerts__alert_id__logs_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        alert_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AlertLogsResponse"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
   get_alert_stats_api_v1_alerts_stats_get: {
     parameters: {
       query?: {
         campaign_id?: string | null;
+        scan_id?: string | null;
+        delivery?: components["schemas"]["DeliveryFilter"] | null;
         policy_set_id?: string | null;
         tag?: string | null;
         country_code?: string | null;
