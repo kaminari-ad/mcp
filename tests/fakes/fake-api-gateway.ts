@@ -295,6 +295,7 @@ type Call =
       readonly alertId: string;
       readonly body: UpdateAlertStatusRequest;
     }
+  | { readonly method: "muteAlert"; readonly alertId: string }
   | { readonly method: "bulkUpdateAlertStatus"; readonly body: BulkUpdateAlertStatusRequest }
   | { readonly method: "getAlertStats"; readonly filters: AlertStatsFilters }
   | { readonly method: "getAlertLogs"; readonly alertId: string }
@@ -451,6 +452,7 @@ export interface FakeApiGatewayState {
     parseCustomTaxonomyText?: Result<ParseTaxonomyTextResponse, ApiError>;
     listAlerts?: Result<PaginatedResponse<AlertResponse>, ApiError>;
     updateAlertStatus?: Result<null, ApiError>;
+    muteAlert?: Result<null, ApiError>;
     bulkUpdateAlertStatus?: Result<BulkUpdateAlertStatusResponse, ApiError>;
     getAlertStats?: Result<AlertStatsResponse, ApiError>;
     getAlertLogs?: Result<AlertLogsResponse, ApiError>;
@@ -1492,6 +1494,11 @@ export function createFakeApiGateway(): ApiGateway & { readonly state: FakeApiGa
       push({ method: "updateAlertStatus", alertId, body });
       await Promise.resolve();
       return state.responses.updateAlertStatus ?? ok<null, ApiError>(null);
+    },
+    async muteAlert(alertId) {
+      push({ method: "muteAlert", alertId });
+      await Promise.resolve();
+      return state.responses.muteAlert ?? ok<null, ApiError>(null);
     },
     async bulkUpdateAlertStatus(body) {
       push({ method: "bulkUpdateAlertStatus", body });

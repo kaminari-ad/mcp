@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## [0.31.0] - 2026-12-23
+
+> Requires the api release with KAMIAD-231 (`POST /api/v1/alerts/{id}/mute`
+> must exist — older api versions answer 404 on `mute_alert`).
+
+### Added
+
+- `mute_alert` tool — dismiss an alert (a terminal one keeps its status) and mute its creative-tag pair: the next scan of the same creative for the same tag creates no alert. A scan whose creative cannot be identified answers 422; a foreign alert answers 404. There is deliberately no public unmute — removing a pair is cabinet-only (`/alerts/muted`).
+
+
 ## [0.30.0] - 2026-12-16
 
 > Requires the api release with KAMIAD-191 (`delivery`, `last_status_change`
@@ -1712,7 +1722,8 @@ Initial public release. The first version that ships to npm under
   need them.
 - Invoice PDF fetcher — same reason.
 
-[Unreleased]: https://github.com/kaminari-ad/mcp/compare/v0.30.0...HEAD
+[Unreleased]: https://github.com/kaminari-ad/mcp/compare/v0.31.0...HEAD
+[0.31.0]: https://github.com/kaminari-ad/mcp/compare/v0.30.0...v0.31.0
 [0.30.0]: https://github.com/kaminari-ad/mcp/compare/v0.29.0...v0.30.0
 [0.29.0]: https://github.com/kaminari-ad/mcp/compare/v0.28.5...v0.29.0
 [0.28.5]: https://github.com/kaminari-ad/mcp/compare/v0.28.0...v0.28.5

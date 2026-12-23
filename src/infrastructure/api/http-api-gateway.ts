@@ -1298,6 +1298,14 @@ export function createHttpApiGateway(config: HttpApiGatewayConfig): ApiGateway {
         parseEmpty
       );
     },
+    async muteAlert(alertId: string): Promise<Result<null, ApiError>> {
+      return call(
+        "POST",
+        "/api/v1/alerts/{alert_id}/mute",
+        { params: { path: { alert_id: alertId } } },
+        parseEmpty
+      );
+    },
     async bulkUpdateAlertStatus(
       body: BulkUpdateAlertStatusRequest
     ): Promise<Result<BulkUpdateAlertStatusResponse, ApiError>> {

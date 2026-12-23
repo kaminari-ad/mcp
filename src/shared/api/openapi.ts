@@ -1507,6 +1507,32 @@ export interface paths {
     patch: operations["update_alert_status_api_v1_alerts__alert_id__status_patch"];
     trace?: never;
   };
+  "/api/v1/alerts/{alert_id}/mute": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Mute Alert
+     * @description Mute the creative-tag pair behind this alert.
+     *
+     *     Dismisses the alert (a terminal one keeps its status) and records the
+     *     pair so the next scan of the same creative for the same tag creates no
+     *     alert. A scan whose creative cannot be identified answers 422; a
+     *     foreign alert answers 404, exactly like a missing one. There is
+     *     deliberately no public "unmute" — removal is cabinet-only.
+     */
+    post: operations["mute_alert_api_v1_alerts__alert_id__mute_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/alerts/bulk-status": {
     parameters: {
       query?: never;
@@ -3855,6 +3881,8 @@ export interface components {
      *
      *     Transitions:
      *     - ``DRAFT`` → ``ISSUED`` (on issuance; PDF render follows)
+     *     - ``FINAL`` is born ``PAID`` (statement for every billing mode,
+     *       KAMIAD-321; skipped entirely at $0)
      *     - ``ISSUED`` → ``PAID`` (on admin payment confirmation or gateway webhook)
      *     - ``ISSUED`` → ``VOIDED`` (admin void with reason)
      *     - ``ISSUED`` → ``OVERDUE`` (scheduled: past due-date, still unpaid)
@@ -3870,10 +3898,11 @@ export interface components {
      *       to PAID and the paid proforma IS the receipt. Carries no VAT line
      *       per the EU/Cyprus deposit-on-account rationale. Number prefix
      *       ``PF-``.
-     *     * ``FINAL`` — end-of-period statement. For PREPAID orgs it is
-     *       informational (status=PAID on issue). For POSTPAID orgs it is
-     *       the bill and remains ISSUED until payment confirmation. Number
-     *       prefix ``IN-``.
+     *     * ``FINAL`` — end-of-period statement, informational for every
+     *       billing mode (status=PAID on issue; the fee and overage were
+     *       already settled in the ledger — POSTPAID fee at renewal since
+     *       KAMIAD-321). Debt is collected via top-up, not by paying this
+     *       statement. Number prefix ``IN-``.
      * @enum {string}
      */
     InvoiceType: "proforma" | "final";
@@ -8741,6 +8770,35 @@ export interface operations {
         "application/json": components["schemas"]["UpdateAlertStatusRequest"];
       };
     };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  mute_alert_api_v1_alerts__alert_id__mute_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        alert_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
     responses: {
       /** @description Successful Response */
       204: {
