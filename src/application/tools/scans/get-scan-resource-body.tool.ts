@@ -59,7 +59,7 @@ export const getScanResourceBodyTool: Tool<
 > = {
   name: "get_scan_resource_body",
   description:
-    "Read the contents of one sub-resource a scan captured, by its `index` from `list_scan_resources`, a chunk at a time: `total_length` is the full length in characters and `next_offset` is where the next chunk starts (`null` once you have it all). A row with `skipped` has no body. " +
+    "Read the contents of one sub-resource a scan captured, by its `index` from `list_scan_resources`, a chunk at a time: `total_length` is the full length in characters and `next_offset` is where the next chunk starts (`null` once you have it all). A row with `skipped` has no body. A scan whose artifacts are closed for content reasons answers not-found. " +
     CAPTURED_CONTENTS_DOC,
   annotations: {
     title: "Get Scan Resource Body",

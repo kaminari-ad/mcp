@@ -26,7 +26,7 @@ export interface GetScanVastXmlOutput {
 export const getScanVastXmlTool: Tool<GetScanVastXmlInputShape, GetScanVastXmlOutput> = {
   name: "get_scan_vast_xml",
   description:
-    "Fetch the VAST document for a VAST scan as text, with wrappers already resolved so the whole chain is visible in one payload. Use it to inspect the tracking pixels, verification vendors, companion ads and click-through targets a video ad declared — the parsed summary on `get_scan` (`video` block) covers duration, media file and ad system, but not the full element tree. Only VAST scans have this artifact; others return not-found. Documents over 256 KiB are refused.",
+    "Fetch the VAST document for a VAST scan as text, with wrappers already resolved so the whole chain is visible in one payload. Use it to inspect the tracking pixels, verification vendors, companion ads and click-through targets a video ad declared — the parsed summary on `get_scan` (`video` block) covers duration, media file and ad system, but not the full element tree. Only VAST scans have this artifact; others return not-found, as does a scan whose artifacts are closed for content reasons. Documents over 256 KiB are refused.",
   annotations: {
     title: "Get Scan VAST XML",
     readOnlyHint: true,
