@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `mute_alert` tool — dismiss an alert (a terminal one keeps its status) and mute its creative-tag pair: the next scan of the same creative for the same tag creates no alert. A scan whose creative cannot be identified answers 422; a foreign alert answers 404. There is deliberately no public unmute — removing a pair is cabinet-only (`/alerts/muted`).
+- `mute_alert` tool — dismiss an alert (a terminal one keeps its status) and mute its creative-tag pair: the next scan of the same creative for the same tag creates no alert. A scan whose creative cannot be identified answers 422; a foreign alert answers 404. There is deliberately no public unmute — removing a pair is cabinet-only (the Muted tab of the Alerts page).
 
 
 ## [0.30.0] - 2026-12-16
