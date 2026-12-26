@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## [0.31.0] - 2026-12-26
+
+### Changed
+
+- KAMIAD-328: tool descriptions (artifact and list tools) and the server instructions document that a scan closed for content reasons returns not-found for its artifacts, and that an empty `public_report_url` means the public report is closed — link users to `report_url` instead. Tool behaviour itself is unchanged; the api release (api v1.105.0) enforces the closure.
+- Trivy: bundled npm CVEs in the base image are ignored via `.trivyignore.yaml` (audit allowlist).
+
+
 ## [0.30.0] - 2026-12-16
 
 > Requires the api release with KAMIAD-191 (`delivery`, `last_status_change`
