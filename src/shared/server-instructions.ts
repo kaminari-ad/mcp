@@ -16,7 +16,7 @@ export const SERVER_INSTRUCTIONS = [
   "",
   "Linking to a scan: use the URL fields the tools return — never build or guess them.",
   "- `report_url`: authenticated dashboard report (requires login).",
-  "- `public_report_url`: shareable report (no login).",
+  "- `public_report_url`: shareable report (no login). Empty when the report is closed — do not construct a URL for it.",
   "- `screenshot_url` / `creative_screenshot_url`: absolute, directly followable.",
   "These come from `get_scan`, `list_scans`, `list_run_scans`, and `list_scan_children`.",
   "Do NOT assemble scan/app URLs from a base host yourself — the apex domain does not serve scan pages.",

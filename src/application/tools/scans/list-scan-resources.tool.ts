@@ -47,7 +47,7 @@ function matches(
 export const listScanResourcesTool: Tool<ListScanResourcesInputShape, ListScanResourcesOutput> = {
   name: "list_scan_resources",
   description:
-    "List the sub-resources a scan captured on one surface — URL, type, content type, size, and `skipped` when the body was not kept — so you can pick one to read with `get_scan_resource_body` by its `index`. Use it to find a network's pop script, a redirector or a kit stage the screenshots cannot show. " +
+    "List the sub-resources a scan captured on one surface — URL, type, content type, size, and `skipped` when the body was not kept — so you can pick one to read with `get_scan_resource_body` by its `index`. Use it to find a network's pop script, a redirector or a kit stage the screenshots cannot show — a scan whose artifacts are closed for content reasons answers not-found. " +
     CAPTURED_CONTENTS_DOC,
   annotations: {
     title: "List Scan Resources",
