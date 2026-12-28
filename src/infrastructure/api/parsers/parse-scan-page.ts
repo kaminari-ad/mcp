@@ -39,6 +39,7 @@ const ScanBriefSchema = schemas.ScanBriefResponse.pick({
   repeat_session_id: true,
   retry_attempt: true,
   retry_max_attempts: true,
+  content_blocked: true,
 })
   // Extended rather than picked because the generated schema is regenerated
   // off the DEPLOYED openapi.json and this field ships in the same release

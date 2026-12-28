@@ -26,6 +26,7 @@ const ScanSchema = schemas.ScanResponse.pick({
   screenshot_url: true,
   report_url: true,
   public_report_url: true,
+  content_blocked: true,
   ad_tag: true,
   vast_tag: true,
   referrer: true,

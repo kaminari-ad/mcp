@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `content_blocked` on scan responses (`get_scan`, `list_scans`, `list_run_scans`,
+  `list_scan_children`): `true` means the content gate closed the scan's material —
+  screenshot/creative/video URLs and page titles come back empty by design and the
+  artifact tools answer not-found. Absent on older APIs (treated as open). Tool
+  descriptions and server instructions explain the flag so agents do not report a
+  closed scan as a missing capture.
 
 ## [0.31.0] - 2026-12-26
 

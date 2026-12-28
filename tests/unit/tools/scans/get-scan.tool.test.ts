@@ -48,6 +48,7 @@ describe("getScanTool", () => {
       offer_url: "https://offer.example",
       screenshot_url: "",
       report_url: "https://app.kaminari.ad/scans/00000000-0000-0000-0000-000000000aaa",
+      content_blocked: false,
       public_report_url:
         "https://app.kaminari.ad/public/scans/00000000-0000-0000-0000-000000000aaa",
       ad_tag: null,

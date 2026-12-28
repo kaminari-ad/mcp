@@ -32,6 +32,7 @@ const ScanTileSchema = schemas.ScanTileResponse.pick({
   public_report_url: true,
   elapsed_ms: true,
   error: true,
+  content_blocked: true,
 }).strip();
 
 export const parseRunScanPage = (
