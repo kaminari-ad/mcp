@@ -308,6 +308,7 @@ const ScanResponse = z
     screenshot_url: z.string().optional().default(""),
     report_url: z.string().optional().default(""),
     public_report_url: z.string().optional().default(""),
+    content_blocked: z.boolean().optional().default(false),
     ad_tag: z.union([z.string(), z.null()]).optional(),
     vast_tag: z.union([z.string(), z.null()]).optional(),
     referrer: z.union([z.string(), z.null()]).optional(),
@@ -354,6 +355,7 @@ const ScanBriefResponse = z
     screenshot_url: z.string().optional().default(""),
     report_url: z.string().optional().default(""),
     public_report_url: z.string().optional().default(""),
+    content_blocked: z.boolean().optional().default(false),
     labels: z.record(z.string(), z.string()).optional(),
     classification: z.union([ScanClassificationResponse, z.null()]).optional(),
     elapsed_ms: z.number().int(),
@@ -653,6 +655,7 @@ const ScanTileResponse = z
     public_report_url: z.string().optional().default(""),
     elapsed_ms: z.number().int().optional().default(0),
     error: z.string().optional().default(""),
+    content_blocked: z.boolean().optional().default(false),
   })
   .passthrough();
 const PaginatedResponse_ScanTileResponse_ = z
@@ -805,6 +808,7 @@ const RuleTestResponse = z
     llm_call_id: z.union([z.string(), z.null()]).optional(),
     llm_prompt_url: z.string().optional().default(""),
     llm_response_url: z.string().optional().default(""),
+    content_blocked: z.boolean().optional().default(false),
   })
   .passthrough();
 const RuleTestBatchRule = z

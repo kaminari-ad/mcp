@@ -133,3 +133,20 @@ describe("parseScanPage", () => {
     expect(item?.retry_attempt).toBe(0);
   });
 });
+
+describe("parseScanPage: content gate flag (KAMIAD-329, inv14)", () => {
+  it("passes content_blocked through each brief", () => {
+    const r = parseScanPage({
+      items: [{ ...VALID_BRIEF, content_blocked: true }],
+      total: 1,
+      page: 1,
+      limit: 50,
+    });
+    expect(r._unsafeUnwrap().items[0]?.content_blocked).toBe(true);
+  });
+  it("works without the field — older API responses stay open", () => {
+    const r = parseScanPage({ items: [VALID_BRIEF], total: 1, page: 1, limit: 50 });
+    // Generated schema defaults the field to false (open).
+    expect(r._unsafeUnwrap().items[0]?.content_blocked).toBe(false);
+  });
+});

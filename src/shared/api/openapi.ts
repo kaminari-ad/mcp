@@ -3855,6 +3855,8 @@ export interface components {
      *
      *     Transitions:
      *     - ``DRAFT`` → ``ISSUED`` (on issuance; PDF render follows)
+     *     - ``FINAL`` is born ``PAID`` (statement for every billing mode,
+     *       KAMIAD-321; skipped entirely at $0)
      *     - ``ISSUED`` → ``PAID`` (on admin payment confirmation or gateway webhook)
      *     - ``ISSUED`` → ``VOIDED`` (admin void with reason)
      *     - ``ISSUED`` → ``OVERDUE`` (scheduled: past due-date, still unpaid)
@@ -3870,10 +3872,11 @@ export interface components {
      *       to PAID and the paid proforma IS the receipt. Carries no VAT line
      *       per the EU/Cyprus deposit-on-account rationale. Number prefix
      *       ``PF-``.
-     *     * ``FINAL`` — end-of-period statement. For PREPAID orgs it is
-     *       informational (status=PAID on issue). For POSTPAID orgs it is
-     *       the bill and remains ISSUED until payment confirmation. Number
-     *       prefix ``IN-``.
+     *     * ``FINAL`` — end-of-period statement, informational for every
+     *       billing mode (status=PAID on issue; the fee and overage were
+     *       already settled in the ledger — POSTPAID fee at renewal since
+     *       KAMIAD-321). Debt is collected via top-up, not by paying this
+     *       statement. Number prefix ``IN-``.
      * @enum {string}
      */
     InvoiceType: "proforma" | "final";
@@ -4823,6 +4826,11 @@ export interface components {
        * @default
        */
       llm_response_url: string;
+      /**
+       * Content Blocked
+       * @default false
+       */
+      content_blocked: boolean;
     };
     /**
      * RuleTestTagResult
@@ -4925,6 +4933,12 @@ export interface components {
        * @default
        */
       public_report_url: string;
+      /**
+       * Content Blocked
+       * @description The scan is closed by the content gate (possible underage sexual content): every material link and page title is empty and the artifact endpoints answer 404. Metadata stays available.
+       * @default false
+       */
+      content_blocked: boolean;
       /** Labels */
       labels?: {
         [key: string]: string;
@@ -5086,6 +5100,12 @@ export interface components {
        * @default
        */
       public_report_url: string;
+      /**
+       * Content Blocked
+       * @description The scan is closed by the content gate (possible underage sexual content): every material link and page title is empty and the artifact endpoints answer 404. Metadata stays available.
+       * @default false
+       */
+      content_blocked: boolean;
       /** Ad Tag */
       ad_tag?: string | null;
       /** Vast Tag */
@@ -5366,6 +5386,12 @@ export interface components {
        * @default
        */
       error: string;
+      /**
+       * Content Blocked
+       * @description The scan is closed by the content gate (possible underage sexual content): the preview is blank and the artifact endpoints 404.
+       * @default false
+       */
+      content_blocked: boolean;
     };
     /**
      * SetCampaignOverridesRequest

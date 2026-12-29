@@ -498,6 +498,7 @@ export const DEFAULT_SCAN: ScanResponse = {
   offer_url: "https://offer.example",
   screenshot_url: "",
   report_url: "https://app.kaminari.ad/scans/00000000-0000-0000-0000-000000000aaa",
+  content_blocked: false,
   public_report_url: "https://app.kaminari.ad/public/scans/00000000-0000-0000-0000-000000000aaa",
   ad_tag: null,
   vast_tag: null,
@@ -573,6 +574,7 @@ const DEFAULT_SCAN_TILE: ScanTileResponse = {
   report_url: "https://app.kaminari.ad/scans/00000000-0000-0000-0000-000000000bbb",
   public_report_url: "https://app.kaminari.ad/public/scans/00000000-0000-0000-0000-000000000bbb",
   elapsed_ms: 1234,
+  content_blocked: false,
   error: "",
 };
 

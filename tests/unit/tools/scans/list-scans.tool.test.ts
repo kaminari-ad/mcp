@@ -10,6 +10,7 @@ const SCAN_BRIEF = {
   country_code: "US",
   status: "completed" as const,
   offer_url: "https://offer.example",
+  content_blocked: false,
   screenshot_url: "",
   report_url: "https://app.kaminari.ad/scans/00000000-0000-0000-0000-000000000aaa",
   public_report_url: "https://app.kaminari.ad/public/scans/00000000-0000-0000-0000-000000000aaa",
