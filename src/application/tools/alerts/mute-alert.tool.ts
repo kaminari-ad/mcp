@@ -22,7 +22,7 @@ export interface MuteAlertOutput {
 export const muteAlertTool: Tool<MuteAlertInputShape, MuteAlertOutput> = {
   name: "mute_alert",
   description:
-    "Mute the creative-tag pair behind an alert: dismisses the alert (a terminal one keeps its status) and stops the next scan of the same creative for the same tag from alerting. Other tags and creatives keep alerting. A scan whose creative cannot be identified answers 422; a foreign alert answers 404. There is deliberately no public unmute — removal is cabinet-only.",
+    "Mute the creative-tag pair behind an alert: dismisses the alert (a terminal one keeps its status) and stops the next scan of the same creative for the same tag from alerting. Other tags and creatives keep alerting. A scan whose creative cannot be identified, or one still being checked (its tag set is not final yet — mute after it completes), answers 422; a foreign alert answers 404. There is deliberately no public unmute — removal is cabinet-only.",
   annotations: {
     title: "Mute Alert",
     readOnlyHint: false,

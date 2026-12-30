@@ -1522,7 +1522,8 @@ export interface paths {
      *
      *     Dismisses the alert (a terminal one keeps its status) and records the
      *     pair so the next scan of the same creative for the same tag creates no
-     *     alert. A scan whose creative cannot be identified answers 422; a
+     *     alert. A scan still being checked (not yet ``completed`` / ``partial``)
+     *     and a scan whose creative cannot be identified both answer 422; a
      *     foreign alert answers 404, exactly like a missing one. There is
      *     deliberately no public "unmute" — removal is cabinet-only.
      */
@@ -2426,6 +2427,8 @@ export interface components {
       matched_value?: string | null;
       delivery: components["schemas"]["AlertDeliverySummaryResponse"];
       last_status_change: components["schemas"]["AlertLastStatusChangeResponse"] | null;
+      /** Mute Id */
+      mute_id?: string | null;
     };
     /**
      * AlertSeverityType
@@ -2864,6 +2867,18 @@ export interface components {
       skipped: number;
     };
     /**
+     * CampaignDeliveryResponse
+     * @description Delivery projection of a campaign's settings (KAMIAD-273).
+     */
+    CampaignDeliveryResponse: {
+      /** Mode */
+      mode: string;
+      /** Every Hours */
+      every_hours?: number | null;
+      /** Daily At */
+      daily_at?: string | null;
+    };
+    /**
      * CampaignGroupResponse
      * @description Campaign group info returned by the API.
      */
@@ -2912,6 +2927,10 @@ export interface components {
        * @description Route by this scan label key on top of inherit or override: destinations with a label rule on the key receive only scans whose label value matches. Not allowed with silence.
        */
       routing_label_key?: string | null;
+      /** @description When alerts are sent (KAMIAD-273). Absent means 'do not change' — on create the campaign starts as after_run. */
+      delivery?:
+        | components["schemas"]["app__campaigns__application__dto__campaign_notifications_request__CampaignDeliveryRequest"]
+        | null;
     };
     /**
      * CampaignOverrideMode
@@ -2942,6 +2961,7 @@ export interface components {
       destination_ids: string[];
       /** Routing Label Key */
       routing_label_key: string | null;
+      delivery: components["schemas"]["CampaignDeliveryResponse"];
     };
     /**
      * CampaignPickerItem
@@ -4064,6 +4084,11 @@ export interface components {
       status: components["schemas"]["OrganizationStatus"];
       /** Domain */
       domain?: string | null;
+      /**
+       * Timezone
+       * @default UTC
+       */
+      timezone: string;
       /**
        * Created At
        * Format: date-time
@@ -5435,6 +5460,10 @@ export interface components {
        * @description Route by this scan label key on top of inherit or override: destinations with a label rule on the key receive only scans whose label value matches. Not allowed with silence.
        */
       routing_label_key?: string | null;
+      /** @description When alerts are sent (KAMIAD-273). Absent means 'do not change' — the stored delivery mode survives this save. */
+      delivery?:
+        | components["schemas"]["app__alert_notifications__application__dto__set_campaign_overrides_request__CampaignDeliveryRequest"]
+        | null;
     };
     /**
      * SetDefaultPolicySetRequest
@@ -5902,6 +5931,8 @@ export interface components {
     UpdateOrgRequest: {
       /** Name */
       name?: string | null;
+      /** Timezone */
+      timezone?: string | null;
     };
     /**
      * UpdatePolicySetRequest
@@ -6195,6 +6226,46 @@ export interface components {
        * Format: date-time
        */
       updated_at: string;
+    };
+    /**
+     * CampaignDeliveryRequest
+     * @description ``delivery`` block: when the campaign's alerts are sent (KAMIAD-273).
+     *
+     *     Combo rules (on_schedule ⇔ exactly one schedule field, the fixed
+     *     every_hours set) are enforced once in the domain VO
+     *     :class:`CampaignNotificationSettings`; this DTO only pins the wire
+     *     shape. ``None`` on the parent request means "do not change".
+     */
+    app__alert_notifications__application__dto__set_campaign_overrides_request__CampaignDeliveryRequest: {
+      /**
+       * Mode
+       * @enum {string}
+       */
+      mode: "immediately" | "after_run" | "on_schedule";
+      /** Every Hours */
+      every_hours?: number | null;
+      /** Daily At */
+      daily_at?: string | null;
+    };
+    /**
+     * CampaignDeliveryRequest
+     * @description ``delivery`` block: when the campaign's alerts are sent (KAMIAD-273).
+     *
+     *     Same wire shape as the alert_notifications domain's block; the
+     *     value set duplicates the domain CHECK here because the campaigns
+     *     application layer may not import the other domain (the ``mode``
+     *     Literal is duplicated for the same reason).
+     */
+    app__campaigns__application__dto__campaign_notifications_request__CampaignDeliveryRequest: {
+      /**
+       * Mode
+       * @enum {string}
+       */
+      mode: "immediately" | "after_run" | "on_schedule";
+      /** Every Hours */
+      every_hours?: number | null;
+      /** Daily At */
+      daily_at?: string | null;
     };
   };
   responses: never;
