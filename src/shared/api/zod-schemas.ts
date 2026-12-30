@@ -46,13 +46,17 @@ const OrgResponse = z
     owner_id: z.union([z.string(), z.null()]),
     status: OrganizationStatus,
     domain: z.union([z.string(), z.null()]).optional(),
+    timezone: z.string().optional().default("UTC"),
     created_at: z.string().datetime({ offset: true }),
     available_transitions: z.array(OrgTransitionOptionResponse).optional().default([]),
     is_active: z.boolean(),
   })
   .passthrough();
 const UpdateOrgRequest = z
-  .object({ name: z.union([z.string(), z.null()]) })
+  .object({
+    name: z.union([z.string(), z.null()]),
+    timezone: z.union([z.string(), z.null()]),
+  })
   .partial()
   .passthrough();
 const ValidationError = z
@@ -481,11 +485,24 @@ const GroupActionResponse = z
   .passthrough();
 const DiscoveryAdFormat = z.enum(["banner", "pop", "video"]);
 const RepeatMode = z.enum(["isolated", "shared"]);
+const app__campaigns__application__dto__campaign_notifications_request__CampaignDeliveryRequest = z
+  .object({
+    mode: z.enum(["immediately", "after_run", "on_schedule"]),
+    every_hours: z.union([z.number(), z.null()]).optional(),
+    daily_at: z.union([z.string(), z.null()]).optional(),
+  })
+  .passthrough();
 const CampaignNotificationsRequest = z
   .object({
     mode: z.enum(["inherit", "override", "silence"]),
     destination_ids: z.array(z.guid()).optional(),
     routing_label_key: z.union([z.string(), z.null()]).optional(),
+    delivery: z
+      .union([
+        app__campaigns__application__dto__campaign_notifications_request__CampaignDeliveryRequest,
+        z.null(),
+      ])
+      .optional(),
   })
   .passthrough();
 const CreateCampaignRequest = z
@@ -1051,6 +1068,7 @@ const AlertResponse = z
     matched_value: z.union([z.string(), z.null()]).optional(),
     delivery: AlertDeliverySummaryResponse,
     last_status_change: z.union([AlertLastStatusChangeResponse, z.null()]),
+    mute_id: z.union([z.string(), z.null()]).optional(),
   })
   .passthrough();
 const PaginatedResponse_AlertResponse_ = z
@@ -1370,19 +1388,41 @@ const SetDestinationMessageFormatRequest = z
   .object({ message_format: MessageFormatType })
   .passthrough();
 const CampaignOverrideMode = z.enum(["inherit", "override", "silence"]);
+const CampaignDeliveryResponse = z
+  .object({
+    mode: z.string(),
+    every_hours: z.union([z.number(), z.null()]).optional(),
+    daily_at: z.union([z.string(), z.null()]).optional(),
+  })
+  .passthrough();
 const CampaignOverridesResponse = z
   .object({
     campaign_id: z.guid(),
     mode: CampaignOverrideMode,
     destination_ids: z.array(z.guid()),
     routing_label_key: z.union([z.string(), z.null()]),
+    delivery: CampaignDeliveryResponse,
   })
   .passthrough();
+const app__alert_notifications__application__dto__set_campaign_overrides_request__CampaignDeliveryRequest =
+  z
+    .object({
+      mode: z.enum(["immediately", "after_run", "on_schedule"]),
+      every_hours: z.union([z.number(), z.null()]).optional(),
+      daily_at: z.union([z.string(), z.null()]).optional(),
+    })
+    .passthrough();
 const SetCampaignOverridesRequest = z
   .object({
     mode: CampaignOverrideMode,
     destination_ids: z.array(z.guid()).optional().default([]),
     routing_label_key: z.union([z.string(), z.null()]).optional(),
+    delivery: z
+      .union([
+        app__alert_notifications__application__dto__set_campaign_overrides_request__CampaignDeliveryRequest,
+        z.null(),
+      ])
+      .optional(),
   })
   .passthrough();
 const InvoiceType = z.enum(["proforma", "final"]);
@@ -1551,6 +1591,7 @@ export const schemas = {
   GroupActionResponse,
   DiscoveryAdFormat,
   RepeatMode,
+  app__campaigns__application__dto__campaign_notifications_request__CampaignDeliveryRequest,
   CampaignNotificationsRequest,
   CreateCampaignRequest,
   EmulatorSelectionResponse,
@@ -1653,7 +1694,9 @@ export const schemas = {
   MessageFormatType,
   SetDestinationMessageFormatRequest,
   CampaignOverrideMode,
+  CampaignDeliveryResponse,
   CampaignOverridesResponse,
+  app__alert_notifications__application__dto__set_campaign_overrides_request__CampaignDeliveryRequest,
   SetCampaignOverridesRequest,
   InvoiceType,
   type__2,

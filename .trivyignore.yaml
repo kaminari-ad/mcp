@@ -1,11 +1,11 @@
 # Image-scan allowlist for Security (TRIVY_IGNOREFILE in .gitlab-ci.yml).
-# Every entry is a HIGH in the npm 10.9.9 that node:22.23.4 ships inside the
+# Every entry is a finding in the npm 10.9.9 that node:22.23.4 ships inside the
 # kaminariad-mcp-base-*:v1.3.5 images. The service runs node only and never
 # calls npm at runtime. No current Node image ships a fixed npm (KAMIAD-255).
 # Paths keep the ids scoped to that npm, so the same id in the service's own
 # dependencies still fails trivy fs and trivy image.
-# Taken from trivy 0.76.2 on adverif/mcp:1012ccc3 (alpine 3.24.4); later
-# ids appended from trivy 0.77 on the same base image.
+# Taken from trivy 0.76.2 on adverif/mcp:1012ccc3 (alpine 3.24.4);
+# ids appended from trivy 0.77 on the same base image (v1.3.5, 2026-12-25).
 # Remove an entry when the base image upgrade drops it.
 vulnerabilities:
   - id: CVE-2026-102276
@@ -157,3 +157,79 @@ vulnerabilities:
     paths:
       - usr/local/lib/node_modules/npm/node_modules/tar/package.json
     statement: tar 7.5.22 bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-102277
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/brace-expansion/package.json
+    statement: brace-expansion bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-33750
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/brace-expansion/package.json
+    statement: brace-expansion bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-48758
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/@sigstore/core/package.json
+    statement: "@sigstore/core bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255)."
+  - id: CVE-2026-118773
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/glob/package.json
+    statement: glob bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-93750
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/http-cache-semantics/package.json
+    statement: http-cache-semantics bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-101911
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/ip-address/package.json
+    statement: ip-address bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-101912
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/ip-address/package.json
+    statement: ip-address bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-101913
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/ip-address/package.json
+    statement: ip-address bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-111997
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/ip-address/package.json
+    statement: ip-address bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-42338
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/ip-address/package.json
+    statement: ip-address bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-118764
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/minimatch/package.json
+    statement: minimatch bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-140006
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/minimatch/package.json
+    statement: minimatch bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-33672
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/picomatch/package.json
+    statement: picomatch bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-104844
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/postcss-selector-parser/package.json
+    statement: postcss-selector-parser bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-144684
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/postcss-selector-parser/package.json
+    statement: postcss-selector-parser bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-9358
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/postcss-selector-parser/package.json
+    statement: postcss-selector-parser bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-127109
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/promzard/package.json
+    statement: promzard bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-137201
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/semver/package.json
+    statement: semver bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-140237
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/tar/package.json
+    statement: tar bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).

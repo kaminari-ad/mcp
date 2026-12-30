@@ -1146,6 +1146,9 @@ describe("HttpApiGateway", () => {
         .intercept({ path: `/api/v1/alerts/${AID}/status`, method: "PATCH" })
         .reply(204, "");
       a.get(ORIGIN)
+        .intercept({ path: `/api/v1/alerts/${AID}/mute`, method: "POST" })
+        .reply(204, "");
+      a.get(ORIGIN)
         .intercept({ path: "/api/v1/alerts/bulk-status", method: "POST" })
         .reply(200, { updated: 1, skipped: 0 });
       a.get(ORIGIN)
@@ -1453,6 +1456,7 @@ describe("HttpApiGateway", () => {
       expect((await gw.attachPolicySetCampaigns(PID, { campaign_ids: [CID] })).isOk()).toBe(true);
       expect((await gw.detachPolicySetCampaigns(PID, { detach_all: true })).isOk()).toBe(true);
       expect((await gw.updateAlertStatus(AID, { status: "escalated" })).isOk()).toBe(true);
+      expect((await gw.muteAlert(AID)).isOk()).toBe(true);
       expect(
         (await gw.bulkUpdateAlertStatus({ status: "resolved", all_matching: true })).isOk()
       ).toBe(true);

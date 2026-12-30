@@ -39,6 +39,7 @@ import { bulkUpdateAlertStatusTool } from "./tools/alerts/bulk-update-alert-stat
 import { getAlertLogsTool } from "./tools/alerts/get-alert-logs.tool.js";
 import { getAlertStatsTool } from "./tools/alerts/get-alert-stats.tool.js";
 import { listAlertsTool } from "./tools/alerts/list-alerts.tool.js";
+import { muteAlertTool } from "./tools/alerts/mute-alert.tool.js";
 import { updateAlertStatusTool } from "./tools/alerts/update-alert-status.tool.js";
 import { getBillingSummaryTool } from "./tools/billing/get-billing-summary.tool.js";
 import { getUsageSummaryTool } from "./tools/billing/get-usage-summary.tool.js";
@@ -233,6 +234,7 @@ export function registerAllTools(register: RegisterTool): void {
   register(detachPolicySetCampaignsTool);
   // alerts
   register(listAlertsTool);
+  register(muteAlertTool);
   register(updateAlertStatusTool);
   register(bulkUpdateAlertStatusTool);
   register(getAlertStatsTool);

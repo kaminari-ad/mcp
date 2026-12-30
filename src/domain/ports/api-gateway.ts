@@ -1722,6 +1722,8 @@ export interface ApiGateway {
     alertId: string,
     body: UpdateAlertStatusRequest
   ): Promise<Result<null, ApiError>>;
+  /** API returns 204 No Content; gateway surfaces `null` on success. */
+  muteAlert(alertId: string): Promise<Result<null, ApiError>>;
   bulkUpdateAlertStatus(
     body: BulkUpdateAlertStatusRequest
   ): Promise<Result<BulkUpdateAlertStatusResponse, ApiError>>;
