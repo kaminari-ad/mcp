@@ -28,6 +28,7 @@ describe("listScanChildrenTool", () => {
       offer_url: "https://adv.example/o",
       screenshot_url: "",
       report_url: "https://app.kaminari.ad/scans/child",
+      content_blocked: false,
       public_report_url: "https://app.kaminari.ad/public/scans/child",
       labels: {},
       elapsed_ms: 100,

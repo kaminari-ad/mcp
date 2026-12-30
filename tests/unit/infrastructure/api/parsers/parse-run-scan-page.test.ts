@@ -68,7 +68,7 @@ describe("parseRunScanPage", () => {
     expect(r.isOk()).toBe(true);
     const item = r._unsafeUnwrap().items[0];
     expect(item).toBeDefined();
-    expect((item as Record<string, unknown>)["future_field"]).toBeUndefined();
+    expect((item as unknown as Record<string, unknown>)["future_field"]).toBeUndefined();
   });
 
   // Guard against a future `.strict()` regression: a payload that
@@ -94,8 +94,20 @@ describe("parseRunScanPage", () => {
     expect(r.isOk()).toBe(true);
     const item = r._unsafeUnwrap().items[0];
     expect(item).toBeDefined();
-    expect((item as Record<string, unknown>)["url"]).toBeUndefined();
-    expect((item as Record<string, unknown>)["labels"]).toBeUndefined();
-    expect((item as Record<string, unknown>)["campaign_id"]).toBeUndefined();
+    expect((item as unknown as Record<string, unknown>)["url"]).toBeUndefined();
+    expect((item as unknown as Record<string, unknown>)["labels"]).toBeUndefined();
+    expect((item as unknown as Record<string, unknown>)["campaign_id"]).toBeUndefined();
+  });
+});
+
+describe("parseRunScanPage: content gate flag (KAMIAD-329, inv14)", () => {
+  it("passes content_blocked through each tile", () => {
+    const r = parseRunScanPage(ENVELOPE([{ ...VALID_TILE, content_blocked: true }]));
+    expect(r._unsafeUnwrap().items[0]?.content_blocked).toBe(true);
+  });
+  it("works without the field — older API responses stay open", () => {
+    const r = parseRunScanPage(ENVELOPE([VALID_TILE]));
+    // Generated schema defaults the field to false (open).
+    expect(r._unsafeUnwrap().items[0]?.content_blocked).toBe(false);
   });
 });

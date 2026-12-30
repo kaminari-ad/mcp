@@ -9,7 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
-## [0.31.0] - 2026-12-23
+## [Unreleased]
+
+
+## [0.33.0] — unreleased (this MR; 0.31.0 and 0.32.0 went out on main)
 
 > Requires the api release with KAMIAD-231 (`POST /api/v1/alerts/{id}/mute`
 > must exist — older api versions answer 404 on `mute_alert`).
@@ -17,6 +20,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `mute_alert` tool — dismiss an alert (a terminal one keeps its status) and mute its creative-tag pair: the next scan of the same creative for the same tag creates no alert. A scan whose creative cannot be identified answers 422; a foreign alert answers 404. There is deliberately no public unmute — removing a pair is cabinet-only (the Muted tab of the Alerts page).
+
+## [0.32.0] - 2026-12-29
+
+### Added
+- `content_blocked` on scan responses (`get_scan`, `list_scans`, `list_run_scans`,
+  `list_scan_children`): `true` means the content gate closed the scan's material —
+  screenshot/creative/video URLs and page titles come back empty by design and the
+  artifact tools answer not-found. Absent on older APIs (treated as open). Tool
+  descriptions and server instructions explain the flag so agents do not report a
+  closed scan as a missing capture.
+
+## [0.31.0] - 2026-12-26
+
+### Changed
+
+- KAMIAD-328: tool descriptions (artifact and list tools) and the server instructions document that a scan closed for content reasons returns not-found for its artifacts, and that an empty `public_report_url` means the public report is closed — link users to `report_url` instead. Tool behaviour itself is unchanged; the api release (api v1.105.0) enforces the closure.
+- Trivy: bundled npm CVEs in the base image are ignored via `.trivyignore.yaml` (audit allowlist).
 
 
 ## [0.30.0] - 2026-12-16

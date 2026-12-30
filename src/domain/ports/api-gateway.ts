@@ -132,6 +132,7 @@ export type ScanBriefResponse = Pick<
   | "repeat_session_id"
   | "retry_attempt"
   | "retry_max_attempts"
+  | "content_blocked"
 > &
   NetworkHostResponse;
 
@@ -153,6 +154,7 @@ export type ScanTileResponse = Pick<
   | "public_report_url"
   | "elapsed_ms"
   | "error"
+  | "content_blocked"
 >;
 
 /**
@@ -199,6 +201,7 @@ export type ScanResponse = Pick<
   | "repeat_scan_ids"
   | "retry_attempt"
   | "retry_max_attempts"
+  | "content_blocked"
 > & {
   /**
    * What kind of creative the scan captured.

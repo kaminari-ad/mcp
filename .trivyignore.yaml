@@ -5,7 +5,7 @@
 # Paths keep the ids scoped to that npm, so the same id in the service's own
 # dependencies still fails trivy fs and trivy image.
 # Taken from trivy 0.76.2 on adverif/mcp:1012ccc3 (alpine 3.24.4);
-# ids appended from trivy 0.77.0 on the v1.3.5 image, 2026-12-25.
+# ids appended from trivy 0.77 on the same base image (v1.3.5, 2026-12-25).
 # Remove an entry when the base image upgrade drops it.
 vulnerabilities:
   - id: CVE-2026-102276
@@ -32,6 +32,14 @@ vulnerabilities:
     paths:
       - usr/local/lib/node_modules/npm/node_modules/ip-address/package.json
     statement: ip-address 10.1.0 bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-93750
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/http-cache-semantics/package.json
+    statement: http-cache-semantics 4.2.0 bundled with npm 10.9.9; npm is not used at runtime (KAMIAD-255).
+  - id: CVE-2026-127109
+    paths:
+      - usr/local/lib/node_modules/npm/node_modules/promzard/package.json
+    statement: promzard 2.0.0 bundled with npm 10.9.9, no fix released; npm is not used at runtime (KAMIAD-255).
   - id: CVE-2026-9496
     paths:
       - usr/local/lib/node_modules/npm/node_modules/pacote/package.json

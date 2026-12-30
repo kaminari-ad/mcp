@@ -4852,6 +4852,11 @@ export interface components {
        * @default
        */
       llm_response_url: string;
+      /**
+       * Content Blocked
+       * @default false
+       */
+      content_blocked: boolean;
     };
     /**
      * RuleTestTagResult
@@ -4954,6 +4959,12 @@ export interface components {
        * @default
        */
       public_report_url: string;
+      /**
+       * Content Blocked
+       * @description The scan is closed by the content gate (possible underage sexual content): every material link and page title is empty and the artifact endpoints answer 404. Metadata stays available.
+       * @default false
+       */
+      content_blocked: boolean;
       /** Labels */
       labels?: {
         [key: string]: string;
@@ -5115,6 +5126,12 @@ export interface components {
        * @default
        */
       public_report_url: string;
+      /**
+       * Content Blocked
+       * @description The scan is closed by the content gate (possible underage sexual content): every material link and page title is empty and the artifact endpoints answer 404. Metadata stays available.
+       * @default false
+       */
+      content_blocked: boolean;
       /** Ad Tag */
       ad_tag?: string | null;
       /** Vast Tag */
@@ -5395,6 +5412,12 @@ export interface components {
        * @default
        */
       error: string;
+      /**
+       * Content Blocked
+       * @description The scan is closed by the content gate (possible underage sexual content): the preview is blank and the artifact endpoints 404.
+       * @default false
+       */
+      content_blocked: boolean;
     };
     /**
      * SetCampaignOverridesRequest

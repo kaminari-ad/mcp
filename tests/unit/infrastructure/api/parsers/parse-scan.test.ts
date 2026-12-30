@@ -256,3 +256,30 @@ describe("parseScanArray", () => {
     expect(parseScanArray({}).isErr()).toBe(true);
   });
 });
+
+describe("parseScan: content gate flag (KAMIAD-329, inv14)", () => {
+  it("passes content_blocked: true through", () => {
+    const r = parseScan({ ...VALID, content_blocked: true });
+    expect(r.isOk()).toBe(true);
+    expect(r._unsafeUnwrap().content_blocked).toBe(true);
+  });
+  it("passes content_blocked: false through (operator hide ≠ gate)", () => {
+    const r = parseScan({ ...VALID, content_blocked: false });
+    expect(r._unsafeUnwrap().content_blocked).toBe(false);
+  });
+  it("works without the field — older API responses stay open", () => {
+    const r = parseScan(VALID);
+    expect(r.isOk()).toBe(true);
+    // Generated schema defaults the field to false (open), same
+    // convention as `screenshot_url` etc.
+    expect(r._unsafeUnwrap().content_blocked).toBe(false);
+  });
+  it("rejects a non-boolean value", () => {
+    const r = parseScan({ ...VALID, content_blocked: "yes" });
+    expect(r.isErr()).toBe(true);
+  });
+  it("carries the flag through the bulk array parser", () => {
+    const r = parseScanArray([{ ...VALID, content_blocked: true }]);
+    expect(r._unsafeUnwrap()[0]?.content_blocked).toBe(true);
+  });
+});
